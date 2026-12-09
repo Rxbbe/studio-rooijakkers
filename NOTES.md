@@ -1,21 +1,21 @@
-# Rooijakkers Digital — v0
+# Byrobbe
 
 Open `index.html` in any browser. Geen build, geen dependencies.
 
-## Designsysteem (vastgelegd, niet improviseren)
+## Designsysteem — Byrobbe-huisstijl (vastgelegd, niet improviseren)
 
 | | |
 |---|---|
-| Ground | `#F3EEE2` bone · surface `#FAF7EF` · dieper `#E8DFCB` · hairline `#CFC4A9` |
-| Ink | `#1A1A18` · zacht `#6E6857` |
-| Accent | `#A0472A` gebrande siena — **één** accent |
-| Support | `#1B4B5A` diep teal — alleen voor de statusbol |
-| Donker | ground `#16150F`, ink `#EFE9DA`, accent `#C86A45` |
-| Display | Newsreader (serif) |
-| Body/UI | Instrument Sans, 17px, line-height 1.65 |
-| Spacing | 4 / 8 / 16 / 24 / 40 / 64 / 96 |
-| Radius | 2px op kaarten en frames · pill alleen op knoppen |
-| Motion | 240–420ms, `cubic-bezier(.2,.7,.3,1)` |
+| Espresso | `#1E1B18` Deep Espresso Charcoal — tekst, hero, donker thema |
+| Terracotta | `#D96B43` Warm Terracotta Amber — knoppen, chips en grote koppen. **Niet** voor kleine tekst |
+| Terracotta donker | `#B4532F` — enkel waar terracotta als kleine tekst moet (nummers, link-hover) |
+| Steen | `#D2C9BD` Soft Warm Stone — lijnen, het monogram in de hero |
+| Ivoor | `#F7F4EF` Warm Ivory — pagina-achtergrond |
+| Knoptekst | espresso op terracotta (5:1); wit haalt de leesbaarheidsnorm niet |
+| Display | Newsreader (editorial serif), cursief terracotta voor het accentwoord |
+| Body/UI + woordmerk | Manrope (geometrische sans) |
+| Logo | lijn-R-monogram als inline SVG (nav, hero, footer, favicon) |
+| Radius | 6px op kaarten en velden · pill op knoppen en chips |
 
 Alle kleuren staan als CSS-variabelen bovenaan `index.html`. Wijzig daar, nergens anders.
 
