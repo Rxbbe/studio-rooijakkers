@@ -255,13 +255,6 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
   mask-image:linear-gradient(180deg, #000 0%, transparent 85%);
   -webkit-mask-image:linear-gradient(180deg, #000 0%, transparent 85%);
 }
-/* groot lijn-monogram als achtergrondmotief */
-.hero__mono{
-  position:absolute; right:-4vw; top:50%; transform:translateY(-50%);
-  width:min(52vw, 620px); height:auto; color:var(--stone); opacity:.11;
-}
-.hero__mono .mono{ stroke-width:.35; }
-@media (max-width:700px){ .hero__mono{ width:90vw; right:-30vw; opacity:.07; } }
 .hero__bg{ position:absolute; inset:0; z-index:0; }
 .hero__ph{
   position:absolute; inset:0;
@@ -603,6 +596,151 @@ html.js .tweaks__panel.open{ transform:none; opacity:1; }
 .tweaks__replay:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 @media (max-width:560px){ .tweaks{ right:12px; bottom:12px; } }
 
+
+/* ══════════════ BYROBBE v2 — eigen layout ══════════════
+   Idee: een gesigneerde studio. Genummerde index-labels zoals een
+   editorial, een portret in registratiehoeken, een stempel "by Robbe",
+   en een terracotta band die de doelgroep opsomt. */
+
+/* index-label: (01) Wat je krijgt */
+.idx{
+  font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--text-soft); margin:0 0 var(--s3); display:flex; gap:.9ch; align-items:baseline;
+}
+.idx span:first-child{ font-family:var(--font-serif); font-style:italic; font-weight:400;
+  letter-spacing:0; text-transform:none; font-size:16px; color:var(--accent-text); }
+
+/* 12-koloms gevoel: smal label links, inhoud rechts */
+.split{ display:grid; grid-template-columns:minmax(160px, 3fr) 9fr; gap:var(--s5); align-items:start; }
+.split__side{ position:sticky; top:96px; padding-top:10px; border-top:1px solid var(--text); }
+.split--head{ margin-bottom:var(--s6); align-items:end; }
+.split--head .split__side{ position:static; }
+@media (max-width:860px){
+  .split{ grid-template-columns:1fr; gap:var(--s3); }
+  .split__side{ position:static; }
+}
+section h2{ font-size:clamp(2.3rem, 5vw, 4rem); line-height:1.04; max-width:16ch; }
+
+/* ── hero ── */
+.hero{ align-items:stretch; flex-direction:column; justify-content:flex-end; min-height:auto;
+  padding-block:var(--s6) var(--s5); }
+.hero__layout{ display:grid; grid-template-columns:7fr 5fr; gap:var(--s6); align-items:center; }
+.hero__copy .cta{ margin-top:var(--s5); }
+.hero__link{ color:var(--ivory); text-decoration:none; font-weight:500; padding-bottom:3px;
+  border-bottom:1px solid rgba(247,244,239,.35); transition:border-color var(--fast) var(--ease-out); }
+.hero__link:hover{ border-color:var(--accent); }
+.hero__fig{ position:relative; margin:0; padding:18px; justify-self:end; width:100%; max-width:440px; }
+.hero__photo{ aspect-ratio:4/5; overflow:hidden; border-radius:2px; background:var(--dark-2); }
+.hero__photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;
+  filter:saturate(.92) contrast(1.03); }
+/* registratiehoeken, uit de structurele accenten van de huisstijl */
+.hero__corner{ position:absolute; width:46px; height:46px; border:1px solid var(--stone); opacity:.7; }
+.hero__corner--tl{ top:0; left:0; border-right:0; border-bottom:0; }
+.hero__corner--br{ bottom:0; right:0; border-left:0; border-top:0; }
+.hero__cap{
+  position:absolute; left:0; bottom:42px; transform:translateX(-28%);
+  background:var(--ivory); color:var(--espresso);
+  padding:12px 16px 12px 14px; border-left:3px solid var(--accent);
+  font-size:13px; line-height:1.35; box-shadow:0 18px 40px rgba(0,0,0,.28);
+}
+.hero__cap b{ display:block; font-family:var(--font-serif); font-weight:500; font-size:18px; letter-spacing:-.01em; }
+.hero__cap span{ color:#6A6158; letter-spacing:.04em; }
+/* stempel: draaiende tekstring rond het monogram */
+.seal{ position:absolute; top:-26px; right:-26px; width:128px; height:128px; border-radius:50%;
+  background:var(--accent); color:var(--espresso); display:grid; place-items:center;
+  box-shadow:0 14px 30px rgba(0,0,0,.3); }
+.seal__ring{ position:absolute; inset:0; width:100%; height:100%; }
+.seal__ring text{ font-family:var(--font-sans); font-size:9.6px; font-weight:700; letter-spacing:.21em; fill:currentColor; }
+.seal__mono{ width:34px; height:37px; }
+.seal__mono .mono{ stroke-width:2.2; }
+@media (prefers-reduced-motion:no-preference){
+  .seal__ring{ animation:spin 28s linear infinite; }
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.hero__meta{ margin-top:var(--s6); max-width:none; grid-template-columns:repeat(3,1fr); }
+.hero__meta > div{ position:relative; padding-left:38px; }
+.hero__metan{ position:absolute; left:0; top:1px; font-family:var(--font-serif); font-style:italic; color:var(--accent); font-size:15px; }
+@media (max-width:900px){
+  .hero__layout{ grid-template-columns:1fr; gap:var(--s5); }
+  .hero__fig{ justify-self:center; max-width:380px; }
+  .hero__cap{ transform:translateX(-8%); }
+  .seal{ width:104px; height:104px; top:-18px; right:-10px; }
+}
+@media (max-width:700px){ .hero__meta{ grid-template-columns:1fr; } }
+
+/* ── band ── */
+.band{ background:var(--accent); color:var(--espresso); overflow:hidden; position:relative; z-index:1;
+  border-block:1px solid var(--espresso); }
+.band__track{ display:flex; width:max-content; align-items:center; gap:28px; padding:18px 0;
+  font-family:var(--font-serif); font-style:italic; font-size:clamp(1.5rem, 3vw, 2.2rem); line-height:1; white-space:nowrap; }
+.band__track i{ font-style:normal; font-size:.55em; opacity:.7; }
+@media (prefers-reduced-motion:no-preference){
+  .band__track{ animation:marquee 38s linear infinite; }
+}
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ── wat je krijgt: genummerde index ── */
+.gets{ list-style:none; margin:var(--s5) 0 0; padding:0; display:block; border-bottom:1px solid var(--rule); }
+.get{ display:grid; grid-template-columns:72px minmax(160px, 4fr) 6fr; gap:var(--s4); align-items:baseline;
+  padding:var(--s4) 0; border-top:1px solid var(--rule); position:relative; }
+.get__n{ font-size:15px; padding:0; }
+.get h3{ font-family:var(--font-serif); font-weight:400; font-size:clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing:-.015em; margin:0; }
+.get p{ margin:0; }
+.get::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--accent);
+  transform:scaleX(0); transform-origin:left; transition:transform var(--slow) var(--ease-out); }
+@media (hover:hover) and (pointer:fine){
+  .get:hover::after{ transform:scaleX(1); }
+  .get h3{ transition:transform var(--slow) var(--ease-out); }
+  .get:hover h3{ transform:translateX(6px); }
+}
+@media (max-width:700px){ .get{ grid-template-columns:44px 1fr; } .get p{ grid-column:2; } }
+
+/* ── werkwijze: donkere band ── */
+section.dark{ background:var(--espresso); color:var(--ivory); }
+section.dark .idx{ color:rgba(247,244,239,.6); }
+section.dark .idx span:first-child{ color:var(--accent); }
+section.dark .split__side{ border-top-color:rgba(247,244,239,.5); }
+section.dark .step::before{ background:rgba(247,244,239,.28) !important; }
+section.dark .step p{ color:rgba(247,244,239,.66); }
+.step{ padding-top:var(--s4); }
+.step__n{ font-family:var(--font-serif); font-style:normal; font-size:clamp(3.2rem, 6vw, 5rem); line-height:1;
+  color:transparent; -webkit-text-stroke:1px var(--accent); margin-bottom:var(--s4); letter-spacing:-.02em; }
+section.dark .step h3{ font-family:var(--font-serif); font-weight:400; font-size:1.6rem; }
+:root[data-theme="dark"] section.dark{ background:#0F0D0B; }
+
+/* ── over mij ── */
+.about{ display:block; }
+.quote{ margin:0 0 var(--s5); font-family:var(--font-serif); font-style:normal; font-weight:400;
+  font-size:clamp(1.8rem, 3.6vw, 2.9rem); line-height:1.15; letter-spacing:-.02em; max-width:22ch; position:relative; }
+.quote__mark{ position:absolute; left:-.55em; top:-.1em; color:var(--accent); font-size:1.4em; line-height:1; }
+@media (max-width:860px){ .quote__mark{ position:static; display:block; height:.5em; } }
+.about__body{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s4) var(--s5); max-width:860px; color:var(--text-soft); }
+.about__body p{ margin:0; }
+@media (max-width:700px){ .about__body{ grid-template-columns:1fr; } }
+.sign{ grid-column:1 / -1; font-family:var(--font-serif); font-style:italic; font-size:2.2rem; color:var(--text); line-height:1; }
+.sign__by{ font-size:.55em; color:var(--accent-text); margin-right:.15em; }
+
+/* ── contact ── */
+.intake form{ background:var(--surface); border:1px solid var(--rule); padding:var(--s5); border-radius:var(--r-card); }
+@media (max-width:560px){ .intake form{ padding:var(--s4); } }
+.intake .field input,.intake .field textarea,.intake .field select{ background:var(--page); }
+
+/* ── footer: groot woordmerk ── */
+.foot{ background:var(--espresso); color:rgba(247,244,239,.62); border-top:0; padding-block:var(--s7) var(--s4); position:relative; z-index:1; }
+.foot a{ color:rgba(247,244,239,.62); }
+.foot a:hover{ color:var(--ivory); }
+.foot__top{ display:flex; justify-content:space-between; align-items:flex-end; gap:var(--s5); flex-wrap:wrap; }
+.foot__ask{ font-family:var(--font-serif); color:var(--ivory); font-size:clamp(2rem, 4.4vw, 3.6rem); line-height:1.05; letter-spacing:-.02em; margin:0; max-width:none; }
+.foot__mark{ display:flex; align-items:center; gap:.18em; color:var(--ivory); margin:var(--s6) 0 var(--s4);
+  font-weight:700; letter-spacing:-.055em; line-height:.8; font-size:clamp(4rem, 17vw, 15.5rem);
+  border-top:1px solid rgba(247,244,239,.16); padding-top:var(--s5); }
+.foot__mark svg{ width:.62em; height:.68em; flex:none; }
+.foot__mark .mono{ stroke-width:1.2; }
+.foot__in{ border-top:1px solid rgba(247,244,239,.16); padding-top:var(--s3); font-size:14px; }
+:root[data-theme="dark"] .foot{ background:#0F0D0B; }
+.foot .btn--accent, .foot .btn--accent:hover{ color:var(--accent-ink); }
+@media (max-width:700px){ .foot__in{ flex-direction:column; align-items:flex-start; gap:var(--s2); } .foot__sp{ margin-left:0; } }
+
 /* ══════════════ MOTION SYSTEEM ══════════════
    Ritme: kleine afstanden (8–22px), trage duur (420–820ms), niets stuitert.
    Warm-editorial — beweging als ademhaling, niet als effect.
@@ -724,79 +862,108 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 <section class="hero" id="top">
   <div class="hero__bg" aria-hidden="true">
     <div class="hero__grid"></div>
-    <svg class="hero__mono" viewBox="0 0 40 44"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg>
     <div class="hero__veil"></div>
   </div>
-  <div class="wrap stg" id="heroIn">
-    <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Beschikbaar voor nieuwe projecten</span></p>
-    <h1 class="hero__h1" data-i18n-html="hero.h1">Websites die<br>klanten <em class="hl">binnenbrengen</em></h1>
-    <p class="lede" data-i18n="hero.lede">Ik bouw heldere, snelle websites voor lokale zaken in Limburg. Geen jargon, geen abonnement waar je niet uit raakt — gewoon een site waar klanten je vinden, bellen en boeken.</p>
-    <div class="cta">
-      <a class="btn btn--accent btn--arrow" href="#contact"><span data-i18n="hero.cta1">Plan een gesprek</span><i aria-hidden="true">→</i></a>
+  <div class="wrap hero__layout">
+    <div class="hero__copy stg" id="heroIn">
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Beschikbaar voor nieuwe projecten</span></p>
+      <h1 class="hero__h1" data-i18n-html="hero.h1">Websites die<br>klanten <em class="hl">binnenbrengen</em></h1>
+      <p class="lede" data-i18n="hero.lede">Ik bouw heldere, snelle websites voor lokale zaken in Limburg. Geen jargon, geen abonnement waar je niet uit raakt — gewoon een site waar klanten je vinden, bellen en boeken.</p>
+      <div class="cta">
+        <a class="btn btn--accent btn--arrow" href="#contact"><span data-i18n="hero.cta1">Plan een gesprek</span><i aria-hidden="true">→</i></a>
+        <a class="hero__link" href="#werkwijze" data-i18n="hero.cta2">Zo werk ik</a>
+      </div>
     </div>
-    <div class="hero__meta">
-      <div><b data-i18n="hero.m1b">Vaste prijs</b><span data-i18n="hero.m1">Je weet vooraf wat het kost. Geen uurtje-factuurtje.</span></div>
-      <div><b data-i18n="hero.m2b">Online in 2–4 weken</b><span data-i18n="hero.m2">Van eerste gesprek tot live.</span></div>
-      <div><b data-i18n="hero.m3b">Uitleg in mensentaal</b><span data-i18n="hero.m3">Je moet niets van techniek kennen. Daar ben ik voor.</span></div>
+
+    <figure class="hero__fig rv">
+      <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+      <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+      <div class="hero__photo">
+        <img src="assets/robbe-portret.jpg" width="880" height="1100"
+             alt="Portret van Robbe Rooijakkers" fetchpriority="high" decoding="async">
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg class="seal__ring" viewBox="0 0 120 120">
+          <defs><path id="sealPath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+          <text><textPath href="#sealPath">WEBSITES OP MAAT · BY ROBBE · LIMBURG ·</textPath></text>
+        </svg>
+        <svg class="seal__mono" viewBox="0 0 40 44"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg>
+      </div>
+      <figcaption class="hero__cap">
+        <b>Robbe Rooijakkers</b>
+        <span data-i18n="hero.cap">Webbouwer · Limburg</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="hero__meta rv stg">
+      <div><span class="hero__metan">01</span><b data-i18n="hero.m1b">Vaste prijs</b><span data-i18n="hero.m1">Je weet vooraf wat het kost. Geen uurtje-factuurtje.</span></div>
+      <div><span class="hero__metan">02</span><b data-i18n="hero.m2b">Online in 2–4 weken</b><span data-i18n="hero.m2">Van eerste gesprek tot live.</span></div>
+      <div><span class="hero__metan">03</span><b data-i18n="hero.m3b">Uitleg in mensentaal</b><span data-i18n="hero.m3">Je moet niets van techniek kennen. Daar ben ik voor.</span></div>
     </div>
   </div>
 </section>
 
-<hr class="rule draw">
+<!-- ══════════ BAND ══════════ -->
+<div class="band" aria-hidden="true">
+  <div class="band__track">
+    <span>Bakkers</span><i>✦</i><span>Loodgieters</span><i>✦</i><span>Kinesisten</span><i>✦</i><span>Restaurants</span><i>✦</i><span>Kappers</span><i>✦</i><span>Winkels</span><i>✦</i><span>Zelfstandigen</span><i>✦</i>
+    <span>Bakkers</span><i>✦</i><span>Loodgieters</span><i>✦</i><span>Kinesisten</span><i>✦</i><span>Restaurants</span><i>✦</i><span>Kappers</span><i>✦</i><span>Winkels</span><i>✦</i><span>Zelfstandigen</span><i>✦</i>
+  </div>
+</div>
 
 <!-- ══════════ WAT JE KRIJGT ══════════ -->
 <section id="krijg">
-  <div class="wrap">
-    <div class="shead rv">
-      <div>
-        <p class="eyebrow" data-i18n="gets.eyebrow">Wat je krijgt</p>
-        <h2 data-i18n-html="gets.h2">Alles geregeld. <em class="hl">Ook het saaie.</em></h2>
-      </div>
+  <div class="wrap split">
+    <div class="split__side rv">
+      <p class="idx"><span>(01)</span> <span data-i18n="gets.eyebrow">Wat je krijgt</span></p>
     </div>
-    <div class="gets rv stg">
-      <div class="get"><span class="get__n">01</span><div><h3 data-i18n="g1.t">Perfect op gsm</h3><p data-i18n="g1.p">Acht op de tien mensen bekijken je site op hun telefoon. Daar begin ik mee, niet achteraf.</p></div></div>
-      <div class="get"><span class="get__n">02</span><div><h3 data-i18n="g2.t">Vindbaar in Google</h3><p data-i18n="g2.p">Lokale SEO en je Google Bedrijfsprofiel juist ingesteld, zodat je opduikt bij “bakker in de buurt”.</p></div></div>
-      <div class="get"><span class="get__n">03</span><div><h3 data-i18n="g3.t">Snel</h3><p data-i18n="g3.p">Laadt in minder dan twee seconden. Trage sites kosten je klanten nog voor ze je zaak gezien hebben.</p></div></div>
-      <div class="get"><span class="get__n">04</span><div><h3 data-i18n="g4.t">Teksten en foto's</h3><p data-i18n="g4.p">Heb je nog geen teksten? Ik schrijf ze. Je foto's zet ik professioneel op hun plaats.</p></div></div>
-      <div class="get"><span class="get__n">05</span><div><h3 data-i18n="g5.t">Contact of reservatie</h3><p data-i18n="g5.p">Een formulier dat rechtstreeks in je mailbox komt. Of online afspraken, als dat bij je zaak past.</p></div></div>
-      <div class="get"><span class="get__n">06</span><div><h3 data-i18n="g6.t">Domein en hosting</h3><p data-i18n="g6.p">Ik regel je .be-naam en de hosting. Jij hoeft nergens in te loggen.</p></div></div>
-      <div class="get"><span class="get__n">07</span><div><h3 data-i18n="g7.t">Ik blijf bereikbaar</h3><p data-i18n="g7.p">Na de oplevering verdwijn ik niet. Een vraag of een kleine aanpassing? Je belt gewoon.</p></div></div>
+    <div>
+      <div class="rv"><h2 data-i18n-html="gets.h2">Alles geregeld. <em class="hl">Ook het saaie.</em></h2></div>
+      <ol class="gets rv stg">
+        <li class="get"><span class="get__n">01</span><h3 data-i18n="g1.t">Perfect op gsm</h3><p data-i18n="g1.p">Acht op de tien mensen bekijken je site op hun telefoon. Daar begin ik mee, niet achteraf.</p></li>
+        <li class="get"><span class="get__n">02</span><h3 data-i18n="g2.t">Vindbaar in Google</h3><p data-i18n="g2.p">Lokale SEO en je Google Bedrijfsprofiel juist ingesteld, zodat je opduikt bij “bakker in de buurt”.</p></li>
+        <li class="get"><span class="get__n">03</span><h3 data-i18n="g3.t">Snel</h3><p data-i18n="g3.p">Laadt in minder dan twee seconden. Trage sites kosten je klanten nog voor ze je zaak gezien hebben.</p></li>
+        <li class="get"><span class="get__n">04</span><h3 data-i18n="g4.t">Teksten en foto's</h3><p data-i18n="g4.p">Heb je nog geen teksten? Ik schrijf ze. Je foto's zet ik professioneel op hun plaats.</p></li>
+        <li class="get"><span class="get__n">05</span><h3 data-i18n="g5.t">Contact of reservatie</h3><p data-i18n="g5.p">Een formulier dat rechtstreeks in je mailbox komt. Of online afspraken, als dat bij je zaak past.</p></li>
+        <li class="get"><span class="get__n">06</span><h3 data-i18n="g6.t">Domein en hosting</h3><p data-i18n="g6.p">Ik regel je .be-naam en de hosting. Jij hoeft nergens in te loggen.</p></li>
+        <li class="get"><span class="get__n">07</span><h3 data-i18n="g7.t">Ik blijf bereikbaar</h3><p data-i18n="g7.p">Na de oplevering verdwijn ik niet. Een vraag of een kleine aanpassing? Je belt gewoon.</p></li>
+      </ol>
     </div>
   </div>
 </section>
-
-<hr class="rule draw">
 
 <!-- ══════════ HOE HET WERKT ══════════ -->
-<section id="werkwijze">
+<section id="werkwijze" class="dark">
   <div class="wrap">
-    <div class="shead rv"><div>
-      <p class="eyebrow" data-i18n="how.eyebrow">Hoe het werkt</p>
-      <h2 data-i18n-html="how.h2">Vier stappen. <em class="hl">Geen verrassingen.</em></h2>
-    </div></div>
+    <div class="split split--head">
+      <div class="split__side rv"><p class="idx"><span>(02)</span> <span data-i18n="how.eyebrow">Hoe het werkt</span></p></div>
+      <div class="rv"><h2 data-i18n-html="how.h2">Vier stappen. <em class="hl">Geen verrassingen.</em></h2></div>
+    </div>
     <div class="steps rv stg">
-      <div class="step"><span class="step__n">i</span><h3 data-i18n="s1.t">Gesprek</h3><p data-i18n="s1.p">Twintig minuten, aan de telefoon of bij jou in de zaak. Ik luister, jij beslist nog niets. Gratis.</p></div>
-      <div class="step"><span class="step__n">ii</span><h3 data-i18n="s2.t">Voorstel</h3><p data-i18n="s2.p">Je krijgt één heldere prijs en een datum. Ga je niet akkoord, dan stopt het hier — zonder kosten.</p></div>
-      <div class="step"><span class="step__n">iii</span><h3 data-i18n="s3.t">Bouwen</h3><p data-i18n="s3.p">Je ziet tussentijds hoe je site groeit en zegt gerust wat je anders wil. Twee rondes feedback zitten erbij.</p></div>
-      <div class="step"><span class="step__n">iv</span><h3 data-i18n="s4.t">Online</h3><p data-i18n="s4.p">Ik zet alles live, koppel je domein, en toon je hoe je zelf dingen aanpast.</p></div>
+      <div class="step"><span class="step__n">I</span><h3 data-i18n="s1.t">Gesprek</h3><p data-i18n="s1.p">Twintig minuten, aan de telefoon of bij jou in de zaak. Ik luister, jij beslist nog niets. Gratis.</p></div>
+      <div class="step"><span class="step__n">II</span><h3 data-i18n="s2.t">Voorstel</h3><p data-i18n="s2.p">Je krijgt één heldere prijs en een datum. Ga je niet akkoord, dan stopt het hier — zonder kosten.</p></div>
+      <div class="step"><span class="step__n">III</span><h3 data-i18n="s3.t">Bouwen</h3><p data-i18n="s3.p">Je ziet tussentijds hoe je site groeit en zegt gerust wat je anders wil. Twee rondes feedback zitten erbij.</p></div>
+      <div class="step"><span class="step__n">IV</span><h3 data-i18n="s4.t">Online</h3><p data-i18n="s4.p">Ik zet alles live, koppel je domein, en toon je hoe je zelf dingen aanpast.</p></div>
     </div>
   </div>
 </section>
-
-<hr class="rule draw">
 
 <!-- ══════════ OVER MIJ ══════════ -->
 <section id="over">
-  <div class="wrap about rv">
-    <div class="portrait portrait--photo">
-      <img src="assets/robbe-rooijakkers.jpg" width="560" height="700"
-           alt="Portret van Robbe Rooijakkers" loading="lazy" decoding="async">
-    </div>
-    <div>
-      <p class="eyebrow" data-i18n="about.eyebrow">Over mij</p>
-      <p class="quote" data-i18n="about.quote">Een goede website is niet goed omdat hij mooi is. Hij is goed omdat je klanten vinden waarvoor ze kwamen.</p>
-      <p style="margin-top:var(--s4)" data-i18n="about.p1">Ik ben Robbe Rooijakkers. Ik bouw websites voor lokale zaken in Limburg — bakkers, loodgieters, kinesisten, restaurants. Mensen die uitstekend zijn in hun vak, maar geen geduld hebben voor bureaus die in afkortingen praten.</p>
-      <p data-i18n="about.p2">Ik werk alleen. Dat betekent dat de persoon met wie je spreekt ook de persoon is die je site effectief bouwt — van het eerste gesprek tot lang nadat hij online staat.</p>
+  <div class="wrap split">
+    <div class="split__side rv"><p class="idx"><span>(03)</span> <span data-i18n="about.eyebrow">Over mij</span></p></div>
+    <div class="about rv">
+      <blockquote class="quote">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <span data-i18n="about.quote">Een goede website is niet goed omdat hij mooi is. Hij is goed omdat je klanten vinden waarvoor ze kwamen.</span>
+      </blockquote>
+      <div class="about__body">
+        <p data-i18n="about.p1">Ik ben Robbe Rooijakkers. Ik bouw websites voor lokale zaken in Limburg — bakkers, loodgieters, kinesisten, restaurants. Mensen die uitstekend zijn in hun vak, maar geen geduld hebben voor bureaus die in afkortingen praten.</p>
+        <p data-i18n="about.p2">Ik werk alleen. Dat betekent dat de persoon met wie je spreekt ook de persoon is die je site effectief bouwt — van het eerste gesprek tot lang nadat hij online staat.</p>
+        <p class="sign"><span class="sign__by">by</span> Robbe</p>
+      </div>
     </div>
   </div>
 </section>
@@ -805,7 +972,7 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 <section class="intake" id="contact">
   <div class="wrap intake__grid">
     <div class="rv">
-      <p class="eyebrow" data-i18n="ct.eyebrow">Contact</p>
+      <p class="idx"><span>(04)</span> <span data-i18n="ct.eyebrow">Contact</span></p>
       <h2 data-i18n-html="ct.h2">Vertel me over <em class="hl">je zaak</em>.</h2>
       <p class="lede" style="margin-top:var(--s3)" data-i18n="ct.lede">Elke zaak is anders, dus ik hang er geen vaste prijslijst aan. Vul dit in en je krijgt binnen één werkdag een voorstel op maat — of gewoon een moment om even te bellen.</p>
       <p class="formnote" style="margin-top:var(--s5)">
@@ -868,10 +1035,18 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 
 <!-- ══════════ FOOTER ══════════ -->
 <footer class="foot">
-  <div class="wrap foot__in">
-    <span class="foot__brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg>Byrobbe</span>
-    <span>© <span id="yr"></span> Byrobbe · Robbe Rooijakkers</span>
-    <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
+  <div class="wrap">
+    <div class="foot__top">
+      <p class="foot__ask" data-i18n-html="foot.ask">Klaar voor een site<br>die <em class="hl">voor je werkt</em>?</p>
+      <a class="btn btn--accent btn--arrow" href="#contact"><span data-i18n="nav.cta">Plan een gesprek</span><i aria-hidden="true">→</i></a>
+    </div>
+    <div class="foot__mark" aria-hidden="true"><svg viewBox="0 0 40 44" aria-hidden="true"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg><span>Byrobbe</span></div>
+    <div class="foot__in">
+      <span>© <span id="yr"></span> Byrobbe · Robbe Rooijakkers</span>
+      <span>Limburg, België</span>
+      <a class="foot__sp" href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
+      <a href="tel:+32487294502">+32 487 29 45 02</a>
+    </div>
   </div>
 </footer>
 
@@ -896,7 +1071,8 @@ var EN = {
   "hero.eyebrow":"Available for new projects",
   "hero.h1":"Websites that<br>bring <em class=\"hl\">customers in</em>",
   "hero.lede":"I build clear, fast websites for local businesses in Limburg. No jargon, no subscription you can't escape — just a site where customers find you, call you and book you.",
-  "hero.cta1":"Book a call",
+  "hero.cta1":"Book a call","hero.cta2":"How I work","hero.cap":"Web builder · Limburg",
+  "foot.ask":"Ready for a site<br>that <em class=\"hl\">works for you</em>?",
   "hero.m1b":"Fixed price","hero.m1":"You know the cost up front. No hourly surprises.",
   "hero.m2b":"Live in 2–4 weeks","hero.m2":"From first conversation to online.",
   "hero.m3b":"Explained in plain language","hero.m3":"You don't need to know any tech. That's my job.",

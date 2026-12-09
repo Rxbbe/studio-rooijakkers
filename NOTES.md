@@ -17,6 +17,14 @@ Open `index.html` in any browser. Geen build, geen dependencies.
 | Logo | lijn-R-monogram als inline SVG (nav, hero, footer, favicon) |
 | Radius | 6px op kaarten en velden · pill op knoppen en chips |
 
+### Layout v2 — "gesigneerde studio"
+- **Hero:** portret (`assets/robbe-portret.jpg`, 4:5, 880×1100) in registratiehoeken, met naamkaartje en een terracotta stempel met draaiende tekstring rond het monogram.
+- **Band:** terracotta looptekst met de doelgroepen (stopt bij `prefers-reduced-motion`).
+- **Secties:** genummerde indexlabels `(01)`–`(04)` in een smalle, klevende kolom links; inhoud rechts.
+- **Werkwijze:** donkere espresso-sectie met grote omlijnde Romeinse cijfers.
+- **Over mij:** citaat als blikvanger, afgesloten met de signatuur *by Robbe*.
+- **Footer:** groot woordmerk met monogram.
+
 Alle kleuren staan als CSS-variabelen bovenaan `index.html`. Wijzig daar, nergens anders.
 
 ## Wat nog moet gebeuren (v1)
