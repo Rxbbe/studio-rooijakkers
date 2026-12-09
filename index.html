@@ -3,47 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rooijakkers Digital — Websites voor lokale zaken</title>
+<title>Byrobbe — Websites voor lokale zaken</title>
+<meta name="theme-color" content="#1E1B18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -2 48 48'%3E%3Crect x='-4' y='-2' width='48' height='48' rx='8' fill='%231E1B18'/%3E%3Cpath d='M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9' fill='none' stroke='%23F7F4EF' stroke-width='2.6'/%3E%3C/svg%3E">
 <meta name="description" content="Ik bouw heldere, snelle websites voor lokale zaken in Vlaanderen. Geen jargon, geen verrassingen.">
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   STUDIO ROOIJAKKERS — v0
-   Warm editorial humanist
-   Anchors: stripe-press (bones) + mailchimp-freddie (warmth)
+   BYROBBE — huisstijl
+   Espresso · terracotta · steen · ivoor
+   Editorial serif (Newsreader) + geometrische sans (Manrope)
    ============================================================ */
 
 :root{
-  --bone:        #F5F4F1;
-  --bone-deep:   #EBEAE5;
-  --hairline:    #D9D7D0;
-  --ink:         #101013;
-  --ink-soft:    #6B6B72;
-  --sienna:      #C4552F;
-  --sienna-deep: #A8451F;
-  --teal:        #2E6E7E;
-  --dark:        #121216;
-  --dark-2:      #1B1B21;
-  --dark-rule:   #2C2C33;
+  /* Byrobbe-palet — enkel hier wijzigen */
+  --espresso:    #1E1B18;   /* Deep Espresso Charcoal */
+  --terracotta:  #D96B43;   /* Warm Terracotta Amber — knoppen en accenten */
+  --terracotta-deep: #B4532F; /* zelfde tint, donker genoeg voor kleine tekst op ivoor */
+  --stone:       #D2C9BD;   /* Soft Warm Stone */
+  --ivory:       #F7F4EF;   /* Warm Ivory */
+
+  --bone:        var(--ivory);
+  --bone-deep:   #EDE7DE;   /* ivoor richting steen */
+  --hairline:    var(--stone);
+  --ink:         var(--espresso);
+  --ink-soft:    #6A6158;
+  --dark:        var(--espresso);
+  --dark-2:      #27231F;
+  --dark-rule:   #3A342E;
 
   --page:        var(--bone);
-  --surface:     #FFFFFF;
+  --surface:     #FCFAF7;
   --rule:        var(--hairline);
   --text:        var(--ink);
   --text-soft:   var(--ink-soft);
-  --accent:      var(--sienna);
-  --accent-ink:  #FFFFFF;
+  --accent:      var(--terracotta);
+  --accent-text: var(--terracotta-deep);
+  /* espresso op terracotta haalt 5:1; wit haalt de leesbaarheidsnorm niet */
+  --accent-ink:  var(--espresso);
+
+  --font-sans:  "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 
   --s1: 4px;  --s2: 8px;  --s3: 16px; --s4: 24px;
   --s5: 40px; --s6: 64px; --s7: 96px; --s8: 144px;
 
-  --r-card: 12px;
+  --r-card: 6px;
   --r-pill: 999px;
 
-  --lift: 0 24px 48px rgba(26,26,24,.14), 0 2px 6px rgba(26,26,24,.06);
+  --lift: 0 24px 48px rgba(30,27,24,.14), 0 2px 6px rgba(30,27,24,.06);
 
   /* Eén easing-systeem. Waarden zijn de standaardcurves, niet zelf verzonnen. */
   --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);      /* in- en uitgaand */
@@ -56,13 +67,14 @@
 }
 
 :root[data-theme="dark"]{
-  --page:       #0C0C0F;
-  --surface:    #17171C;
-  --rule:       #2C2C33;
-  --text:       #F2F1EE;
-  --text-soft:  #9A9AA3;
-  --accent:     #E06B3E;
-  --accent-ink: #14141A;
+  --page:       #171512;
+  --surface:    #221F1B;
+  --rule:       #3A342E;
+  --text:       var(--ivory);
+  --text-soft:  #B1A89C;
+  --accent:     var(--terracotta);
+  --accent-text:#E58A68;
+  --accent-ink: var(--espresso);
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
@@ -74,7 +86,7 @@ body{
   margin:0;
   background:var(--page);
   color:var(--text);
-  font-family:"Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-family:var(--font-sans);
   font-size:17px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
@@ -93,25 +105,23 @@ body::before{
 }
 :root[data-theme="dark"] body::before{ mix-blend-mode:screen; opacity:.12; }
 
-h1,h2,h3,.serif{
-  font-family:"Archivo", system-ui, sans-serif;
-  font-weight:800;
-  letter-spacing:-.03em;
-  line-height:1.02;
-  text-transform:uppercase;
+h1,h2,.serif{
+  font-family:var(--font-serif);
+  font-weight:400;
+  letter-spacing:-.02em;
+  line-height:1.04;
   margin:0;
 }
-h3{ text-transform:none; font-weight:600; letter-spacing:-.015em; line-height:1.25; }
+h3{ font-family:var(--font-sans); font-weight:600; letter-spacing:-.015em; line-height:1.25; margin:0; }
 h1{ font-size:clamp(2.75rem, 7vw, 5.25rem); }
 h2{ font-size:clamp(2rem, 4.2vw, 3.1rem); line-height:1.12; }
 h3{ font-size:clamp(1.25rem, 2vw, 1.5rem); line-height:1.25; }
 em.hl{
-  font-family:"Pinyon Script", cursive;
-  font-style:normal; font-weight:400;
-  text-transform:none;          /* cruciaal: script in kapitalen wordt onleesbaar */
-  letter-spacing:0;
-  color:var(--accent);
-  font-size:.92em; line-height:1;
+  font-family:var(--font-serif);
+  font-style:italic; font-weight:400;
+  letter-spacing:-.01em;
+  color:var(--accent);          /* enkel op grote koppen: daar volstaat het contrast */
+  line-height:1;
 }
 
 p{ margin:0 0 var(--s3); max-width:62ch; }
@@ -145,13 +155,13 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
   transition:height var(--slow) var(--ease-out); }
 .nav.is-stuck .nav__in{ height:58px; }
 .brand{
-  font-family:"Archivo",sans-serif;
-  font-size:21px; letter-spacing:-.02em;
+  font-family:var(--font-sans); font-weight:700;
+  font-size:22px; letter-spacing:-.035em;
   text-decoration:none; margin-right:auto;
-  display:flex; align-items:baseline; gap:.5ch;
+  display:flex; align-items:center; gap:10px;
 }
-.brand span{ font-size:12px; font-family:"Archivo",sans-serif;
-  letter-spacing:.12em; text-transform:uppercase; color:var(--text-soft); }
+.brand svg{ width:26px; height:29px; flex:none; display:block; }
+.mono{ fill:none; stroke:currentColor; stroke-width:2.4; stroke-linejoin:miter; }
 .nav__links{ display:flex; gap:var(--s4); }
 .nav__links a{
   font-size:15px; text-decoration:none; color:var(--text-soft);
@@ -186,7 +196,7 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
 }
 :root[data-theme="dark"] .btn{ border-color:var(--text); background:var(--text); color:var(--page); }
 @media (hover:hover) and (pointer:fine){
-  .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(26,26,24,.18); }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(30,27,24,.18); }
 }
 /* drukfeedback op alles wat indrukbaar is */
 .btn:active{ transform:translateY(0) scale(.97); transition-duration:var(--fast); }
@@ -203,13 +213,13 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
 .btn--arrow i{
   display:grid; place-items:center; font-style:normal; font-size:15px;
   width:34px; height:34px; border-radius:50%; flex:none;
-  background:rgba(255,255,255,.20);
+  background:rgba(30,27,24,.12);
   transition:transform var(--fast) var(--ease-out), background-color var(--fast) var(--ease-out);
 }
 @media (hover:hover) and (pointer:fine){
-  .btn--arrow:hover i{ transform:translateX(3px); background:rgba(255,255,255,.32); }
+  .btn--arrow:hover i{ transform:translateX(3px); background:rgba(30,27,24,.2); }
 }
-.btn--ghost{ background:none; color:#F2F1EE; border-color:rgba(255,255,255,.32); }
+.btn--ghost{ background:none; color:var(--ivory); border-color:rgba(255,255,255,.32); }
 .btn--ghost i{ background:rgba(255,255,255,.14); }
 @media (hover:hover) and (pointer:fine){
   .btn--ghost:hover{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.55); }
@@ -221,10 +231,9 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
   border-bottom:1px solid var(--accent); padding-bottom:2px;
   transition:color var(--fast) var(--ease);
 }
-.textlink:hover{ color:var(--accent); }
+.textlink:hover{ color:var(--accent-text); }
 
-.dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); flex:none; }
-:root[data-theme="dark"] .dot{ background:#4E9AAF; }
+.dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none; }
 
 /* ══════════ HERO: donker, schermvullend, typografie voorop ══════════ */
 .hero{
@@ -233,9 +242,26 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
   display:flex; align-items:flex-end;
   padding-block:var(--s7) var(--s6);
   background:var(--dark);
-  color:#F2F1EE;
+  color:var(--ivory);
   overflow:hidden;
 }
+/* structurele raster-accenten uit de huisstijl */
+.hero__grid{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(to right, rgba(247,244,239,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247,244,239,.05) 1px, transparent 1px);
+  background-size:96px 96px;
+  mask-image:linear-gradient(180deg, #000 0%, transparent 85%);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, transparent 85%);
+}
+/* groot lijn-monogram als achtergrondmotief */
+.hero__mono{
+  position:absolute; right:-4vw; top:50%; transform:translateY(-50%);
+  width:min(52vw, 620px); height:auto; color:var(--stone); opacity:.11;
+}
+.hero__mono .mono{ stroke-width:.35; }
+@media (max-width:700px){ .hero__mono{ width:90vw; right:-30vw; opacity:.07; } }
 .hero__bg{ position:absolute; inset:0; z-index:0; }
 .hero__ph{
   position:absolute; inset:0;
@@ -253,27 +279,27 @@ section{ padding-block:var(--s7); position:relative; z-index:1; }
 }
 .hero__veil{
   position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(10,10,13,.55) 0%, rgba(10,10,13,.30) 42%, rgba(10,10,13,.93) 100%);
+  background:linear-gradient(180deg, rgba(30,27,24,.15) 0%, rgba(30,27,24,0) 45%, rgba(30,27,24,.75) 100%);
 }
 .hero .wrap{ z-index:1; }
-.hero .eyebrow{ color:rgba(255,255,255,.62); }
+.hero .eyebrow{ color:rgba(247,244,239,.66); }
 .hero__h1{
-  font-size:clamp(2.2rem, 6vw, 5.4rem);
-  letter-spacing:-.03em; line-height:1.04;
+  font-size:clamp(2.6rem, 7vw, 6rem);
+  letter-spacing:-.025em; line-height:1.02;
   margin-bottom:var(--s4);
   max-width:16ch;
 }
 /* geen inspringing: die kostte breedte en duwde de kop naar een derde regel */
-.hero .lede{ color:rgba(255,255,255,.74); max-width:52ch; }
-.hero .dot{ background:#5FD08A; }
+.hero .lede{ color:rgba(247,244,239,.76); max-width:52ch; }
+.hero .dot{ background:var(--accent); box-shadow:0 0 0 4px rgba(217,107,67,.18); }
 .hero .cta{ display:flex; align-items:center; gap:var(--s4); flex-wrap:wrap; margin-top:var(--s5); }
 .hero__meta{
   margin-top:var(--s7); padding-top:var(--s4);
-  border-top:1px solid var(--rule);
+  border-top:1px solid rgba(247,244,239,.16);
   display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s4);
-  font-size:14.5px; color:var(--text-soft); max-width:820px;
+  font-size:14.5px; color:rgba(247,244,239,.6); max-width:820px;
 }
-.hero__meta b{ display:block; color:var(--text); font-weight:500; }
+.hero__meta b{ display:block; color:var(--ivory); font-weight:600; }
 @media (max-width:700px){ .hero__meta{ grid-template-columns:1fr; gap:var(--s3); margin-top:var(--s6); } }
 
 .shead{ display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s4); margin-bottom:var(--s5); flex-wrap:wrap; }
@@ -360,7 +386,7 @@ html.js .panel.p-exit-pos{ position:absolute; inset:0 0 auto 0; pointer-events:n
 html.js .panel.p-exit{ clip-path:inset(0 0 100% 0); opacity:0; transform:translateY(-8px); }
 
 /* ========== MINI-SITES (scoped tokens) ========== */
-.mini{ font-family:"Archivo",sans-serif; color:var(--m-ink); background:var(--m-bg); }
+.mini{ font-family:var(--font-sans); color:var(--m-ink); background:var(--m-bg); }
 .mini *{ box-sizing:border-box; }
 .mini__nav{ display:flex; align-items:center; gap:18px; padding:14px 22px; border-bottom:1px solid var(--m-rule); }
 .mini__logo{ font-family:var(--m-display); font-size:16px; margin-right:auto; letter-spacing:-.01em; color:var(--m-ink); white-space:nowrap; }
@@ -402,7 +428,7 @@ html.js .panel.p-exit{ clip-path:inset(0 0 100% 0); opacity:0; transform:transla
 .mini--bakkerij{
   --m-bg:#FFFDF8; --m-surface:#FBF3E6; --m-ink:#2A1D12; --m-soft:#8A7359;
   --m-rule:#E7D9C2; --m-accent:#8C5A2B; --m-accent-ink:#FFF9F0;
-  --m-display:"Archivo",sans-serif; --m-radius:3px;
+  --m-display:var(--font-serif); --m-radius:3px;
 }
 
 .soon{
@@ -413,13 +439,13 @@ html.js .panel.p-exit{ clip-path:inset(0 0 100% 0); opacity:0; transform:transla
     var(--surface);
   color:var(--text-soft);
 }
-.soon strong{ display:block; font-family:"Archivo",sans-serif; font-size:22px; color:var(--text); font-weight:400; margin-bottom:var(--s2); }
+.soon strong{ display:block; font-family:var(--font-serif); font-size:22px; color:var(--text); font-weight:400; margin-bottom:var(--s2); }
 
 /* wat je krijgt */
 .gets{ display:grid; grid-template-columns:repeat(2,1fr); gap:0 var(--s6); }
 @media (max-width:800px){ .gets{ grid-template-columns:1fr; } }
 .get{ display:grid; grid-template-columns:auto 1fr; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--rule); }
-.get__n{ font-family:"Archivo",sans-serif; font-size:15px; color:var(--accent); padding-top:3px; }
+.get__n{ font-family:var(--font-serif); font-style:italic; font-size:17px; color:var(--accent-text); padding-top:3px; }
 .get h3{ font-size:1.18rem; margin-bottom:var(--s1); }
 .get p{ margin:0; font-size:15.5px; color:var(--text-soft); }
 
@@ -438,7 +464,7 @@ html.js .stg > .step::before{ transform:scaleX(0);
   transition:transform var(--dur-3) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger)); }
 html.js .stg.in > .step::before{ transform:scaleX(1); }
-.step__n{ font-family:"Archivo",sans-serif; font-style:italic; font-size:15px; color:var(--accent); display:block; margin-bottom:var(--s2); }
+.step__n{ font-family:var(--font-serif); font-style:italic; font-size:17px; color:var(--accent-text); display:block; margin-bottom:var(--s2); }
 .step h3{ font-size:1.15rem; margin-bottom:var(--s2); }
 .step p{ font-size:15px; color:var(--text-soft); margin:0; }
 
@@ -461,10 +487,11 @@ html.js .stg.in > .step::before{ transform:scaleX(1); }
      Wil je de originele kleuren, verwijder deze ene regel. */
   filter:saturate(.9) sepia(.12);
 }
-.quote{ font-family:"Archivo",sans-serif; font-style:italic; font-size:clamp(1.35rem,2.4vw,1.85rem); line-height:1.35; max-width:24ch; color:var(--text); }
+.quote{ font-family:var(--font-serif); font-style:italic; font-size:clamp(1.45rem,2.6vw,2rem); line-height:1.35; max-width:24ch; color:var(--text); }
 
 /* intake */
 .intake{ background:var(--bone-deep); }
+.intake::before{ content:""; position:absolute; inset:0 0 auto 0; height:1px; background:var(--rule); }
 :root[data-theme="dark"] .intake{ background:var(--page); }
 .intake__grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:var(--s6); align-items:start; }
 @media (max-width:880px){ .intake__grid{ grid-template-columns:1fr; gap:var(--s5); } }
@@ -523,6 +550,8 @@ form.sent{ display:none; }
 .foot a{ color:var(--text-soft); text-decoration:none; }
 .foot a:hover{ color:var(--text); }
 .foot__sp{ margin-left:auto; }
+.foot__brand{ display:flex; align-items:center; gap:8px; color:var(--text); font-weight:700; letter-spacing:-.03em; }
+.foot__brand svg{ width:18px; height:20px; display:block; }
 
 /* touch targets: minimaal 44px op aanraakschermen */
 @media (pointer:coarse), (max-width:700px){
@@ -539,7 +568,7 @@ form.sent{ display:none; }
   font:inherit; font-size:12px; letter-spacing:.1em; text-transform:uppercase;
   padding:9px 15px; border-radius:var(--r-pill);
   border:1px solid var(--rule); background:var(--surface); color:var(--text-soft);
-  cursor:pointer; box-shadow:0 4px 14px rgba(26,26,24,.10);
+  cursor:pointer; box-shadow:0 4px 14px rgba(30,27,24,.10);
   transition:color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out);
 }
 .tweaks__toggle:hover{ color:var(--text); border-color:var(--text-soft); }
@@ -676,7 +705,7 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 <!-- ══════════ NAV ══════════ -->
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top">Rooijakkers <span>Digital</span></a>
+    <a class="brand" href="#top" aria-label="Byrobbe, naar boven"><svg viewBox="0 0 40 44" aria-hidden="true"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg><span>Byrobbe</span></a>
     <nav class="nav__links">
       <a href="#krijg"     data-i18n="nav.gets">Wat je krijgt</a>
       <a href="#werkwijze" data-i18n="nav.how">Hoe het werkt</a>
@@ -694,6 +723,8 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 <!-- ══════════ HERO ══════════ -->
 <section class="hero" id="top">
   <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <svg class="hero__mono" viewBox="0 0 40 44"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg>
     <div class="hero__veil"></div>
   </div>
   <div class="wrap stg" id="heroIn">
@@ -838,7 +869,8 @@ html.js .lang-swap [data-i18n], html.js .lang-swap [data-i18n-html]{
 <!-- ══════════ FOOTER ══════════ -->
 <footer class="foot">
   <div class="wrap foot__in">
-    <span>© <span id="yr"></span> Rooijakkers Digital</span>
+    <span class="foot__brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path class="mono" d="M3 41V3H21A11 11 0 0 1 21 25H19L33 41H23L9 25M3 3L9 9V41H3M9 9H21A5 5 0 0 1 21 19H9"/></svg>Byrobbe</span>
+    <span>© <span id="yr"></span> Byrobbe · Robbe Rooijakkers</span>
     <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
   </div>
 </footer>
