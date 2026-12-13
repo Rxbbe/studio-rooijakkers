@@ -1,4 +1,4 @@
-# ByRobbe (Rooijakkers Digital)
+# ByRobbe
 
 Open `index.html` in any browser. Geen build, geen dependencies.
 
@@ -6,7 +6,7 @@ Open `index.html` in any browser. Geen build, geen dependencies.
 
 Het visuele systeem (kleuren, lettertypes, componenten, regels) staat in
 `DESIGN.md`. Alle kleuren en maten staan als CSS-variabelen bovenaan
-`index.html`. De lettertypes (Schibsted Grotesk en Shantell Sans) staan zelf
+`index.html`. De lettertypes (Source Serif 4 en Albert Sans) staan zelf
 gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
 
 ## Wat nog moet gebeuren (v1)

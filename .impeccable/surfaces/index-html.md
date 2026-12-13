@@ -7,7 +7,7 @@ related_targets: []
 
 # Surface brief: index.html (ByRobbe home)
 
-Scope: the single-page site for ByRobbe / Rooijakkers Digital. Mode: Persuade.
+Scope: the single-page site for ByRobbe. Mode: Persuade.
 Audience and job: local business owners in Limburg, mostly on a phone, deciding on trust; they should understand the offer and send the request form.
 Proof on hand: Robbe's real portrait, real contact details, the service list and the four-step process. No client work, reviews or logos.
 Constraints: static index.html, NL default with working NL/EN switch, FormSubmit form stays the conversion, no prices.
@@ -17,7 +17,7 @@ Open decisions: direction card sent to Robbe (Marktkraam assigned, Bestelboekje 
 
 THESIS: The site is Robbe's stall at the Limburg weekly market: you buy from the person who made it, face to face. It refuses the category's agency landing page (laptop mockup, gradient hero, service card grid).
 
-OWN-WORLD: Awning green canvas fields with a scalloped valance edge, white awning stripes, fluo price cards (yellow, pink, orange) lettered by hand in black marker and stuck on a card spike, printed small type for the facts, kraft order slip for the form. Two voices: a variable marker hand for what Robbe "writes", a sturdy grotesk for everything printed.
+OWN-WORLD: Translated into Robbe's brand (pinned by Robbe, December 2026): espresso #1E1B18 fields as the shade under the awning, a valance in terracotta #D96B43 and ivory stripes with a scalloped edge, price cards in ivory, stone, terracotta and espresso card stock, taped or on a spike, a stone order slip. Two voices from the style guide: an editorial serif (italic for what Robbe says in his own words) and a geometric sans for everything factual. Robbe's B/R mark beside the ByRobbe wordmark.
 
 STORY: The visitor sees who sells (Robbe, by name and photo), what is on the stall (a website for their zaak, with seven things included), how buying works (four steps), and orders at the counter by filling in the slip.
 
