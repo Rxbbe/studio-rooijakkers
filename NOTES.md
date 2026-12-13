@@ -1,4 +1,4 @@
-# ByRobbe (Rooijakkers Digital)
+# ByRobbe
 
 Open `index.html` in any browser. Geen build, geen dependencies.
 
@@ -6,7 +6,7 @@ Open `index.html` in any browser. Geen build, geen dependencies.
 
 Het visuele systeem (kleuren, lettertypes, componenten, regels) staat in
 `DESIGN.md`. Alle kleuren en maten staan als CSS-variabelen bovenaan
-`index.html`. De lettertypes (Schibsted Grotesk en Shantell Sans) staan zelf
+`index.html`. De lettertypes (Source Serif 4 en Albert Sans) staan zelf
 gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
 
 ## Wat nog moet gebeuren (v1)
@@ -24,11 +24,9 @@ gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
 3. **Echte gegevens** — ingevuld op twee na:
    - ✅ e-mail `robbe.rooijakkers@gmail.com`, telefoon `+32 487 29 45 02`, regio Limburg
    - ✅ BTW-regel verwijderd (nog geen KBO-inschrijving)
-   - ✅ **foto** — `assets/robbe-rooijakkers.jpg`, bijgesneden tot 4:5 (560×700).
-     Er staat een lichte warme correctie op via CSS (`filter:saturate(.9) sepia(.12)`
-     op `.portrait--photo img`); die ene regel weghalen geeft de originele kleuren.
-     De bron was een gecomprimeerde kopie van 1200 px breed — stuur de originele
-     foto door als je hem scherper wil op een retina-scherm.
+   - ✅ **foto** — `assets/robbe-rooijakkers.jpg`: portret in bruin pak (december 2026),
+     bijgesneden tot 4:5 en verkleind naar 720×900 (scherp op retina, ±85 KB).
+     Geen kleurfilter erop.
    - ⬜ **ondernemingsnummer** — zodra je bij de KBO ingeschreven bent, moet dit
      wettelijk terug op de site. De footer is de plek; de regel stond er al en is
      nu weg, dus die kan er zo weer in.

@@ -10,7 +10,7 @@ web
 Local businesses in Limburg (Belgium), such as tradespeople, physiotherapists, restaurants and shops, that have no website yet or need their current one renewed. They are usually not technical and want someone to handle it for them rather than build it themselves.
 
 ## Product Purpose
-ByRobbe (Rooijakkers Digital) is Robbe Rooijakkers' one-person web studio. This site sells that service: a visitor should understand what they get and send a request through the contact form. Success means a local business owner fills in the form.
+ByRobbe is Robbe Rooijakkers' one-person web studio. This site sells that service: a visitor should understand what they get and send a request through the contact form. Success means a local business owner fills in the form.
 
 ## Positioning
 Personal contact and craft. The client talks directly with Robbe, the person who also builds the site, and every detail is worked out with them. That is the alternative to doing it yourself with a template builder.
@@ -27,8 +27,11 @@ Visitors mostly arrive on a phone, often from a referral or a Google search for 
 - Pricing: currently no prices on the site (a quote follows the conversation). Undecided whether that stays.
 
 ## Brand Commitments
-- Name: ByRobbe / Rooijakkers Digital. Real portrait of Robbe at `assets/robbe-rooijakkers.jpg`.
-- Visual design is **not** a commitment. Robbe wants a completely new design, so the current palette, type and motion in NOTES.md may be replaced.
+- Name: **ByRobbe** only. Never "Rooijakkers Digital" (dropped by Robbe, December 2026). Robbe's own name stays where he speaks as a person.
+- Logo: Robbe's mark (an outlined B/R monogram with a terracotta L and bowl), traced to `assets/byrobbe-mark.svg`, shown beside the wordmark "ByRobbe".
+- Brand colours from Robbe's style guide: deep espresso charcoal #1E1B18, warm terracotta amber #D96B43, soft warm stone #D2C9BD, warm ivory #F7F4EF.
+- Brand type from the style guide: an editorial serif plus a geometric sans-serif.
+- Real portrait of Robbe at `assets/robbe-rooijakkers.jpg`.
 - Voice: direct, personal, first person ("ik"), plain language for non-technical owners.
 
 ## Evidence on Hand
