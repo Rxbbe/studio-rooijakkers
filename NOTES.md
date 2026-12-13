@@ -1,23 +1,13 @@
-# Rooijakkers Digital — v0
+# ByRobbe (Rooijakkers Digital)
 
 Open `index.html` in any browser. Geen build, geen dependencies.
 
-## Designsysteem (vastgelegd, niet improviseren)
+## Ontwerp: de marktkraam
 
-| | |
-|---|---|
-| Ground | `#F3EEE2` bone · surface `#FAF7EF` · dieper `#E8DFCB` · hairline `#CFC4A9` |
-| Ink | `#1A1A18` · zacht `#6E6857` |
-| Accent | `#A0472A` gebrande siena — **één** accent |
-| Support | `#1B4B5A` diep teal — alleen voor de statusbol |
-| Donker | ground `#16150F`, ink `#EFE9DA`, accent `#C86A45` |
-| Display | Newsreader (serif) |
-| Body/UI | Instrument Sans, 17px, line-height 1.65 |
-| Spacing | 4 / 8 / 16 / 24 / 40 / 64 / 96 |
-| Radius | 2px op kaarten en frames · pill alleen op knoppen |
-| Motion | 240–420ms, `cubic-bezier(.2,.7,.3,1)` |
-
-Alle kleuren staan als CSS-variabelen bovenaan `index.html`. Wijzig daar, nergens anders.
+Het visuele systeem (kleuren, lettertypes, componenten, regels) staat in
+`DESIGN.md`. Alle kleuren en maten staan als CSS-variabelen bovenaan
+`index.html`. De lettertypes (Schibsted Grotesk en Shantell Sans) staan zelf
+gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
 
 ## Wat nog moet gebeuren (v1)
 
@@ -55,56 +45,9 @@ Alle kleuren staan als CSS-variabelen bovenaan `index.html`. Wijzig daar, nergen
 - **Geen stockillustraties of AI-getekende mensen.** Alle beeldplekken zijn
   eerlijke placeholders met hun beeldverhouding erop.
 
-## Animatiesysteem (toegevoegd)
+## Beweging
 
-Beweging volgt één systeem, gebouwd op de standaardcurves — niet zelf verzonnen:
-
-| | |
-|---|---|
-| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` — alles wat in- of uitkomt |
-| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` — beweging óp het scherm (tab-indicator) |
-| `--fast` 160ms | hover en drukfeedback |
-| `--slow` 240ms | UI-overgangen — blijft bewust onder 300ms |
-| `--dur-2/3` 620/820ms | alleen scroll-reveals; marketing mag trager |
-| `--stagger` 55ms | tussen opeenvolgende items |
-
-Wat beweegt, en waarom:
-
-- **Woord-voor-woord kopreveal** — elk woord zit in een masker en schuift omhoog. De signatuur van de pagina.
-- **Gestaffelde secties** — lijsten en stappen komen één voor één op, 55ms uit elkaar.
-- **Lijnen tekenen zichzelf** — de scheidingslijnen en de streep boven elke stap.
-- **Browserframe stijgt op** met zijn schaduw. De schaduw zit op een pseudo-element zodat alleen `opacity` animeert, niet `box-shadow`.
-- **Tab-indicator** — er ligt een geklipte kopie van de tabrij overheen. Achtergrond en tekstkleur wisselen daardoor exact samen, in plaats van twee kleuren die los interpoleren.
-- **Paneelwissel** — het oude voorbeeld rolt van onder naar boven dicht, het nieuwe rolt naar beneden open (`clip-path`, 380ms, ease-in-out). De hoogte van de container loopt mee zodat de pagina er niet onder springt. Tijdens de wissel staat het oude paneel even absoluut, zodat beide kunnen overlappen.
-
-Regels die het systeem bewaakt:
-
-- Alleen `transform` en `opacity` animeren (plus `clip-path` voor de tabs) — die slaan layout en paint over.
-- Nergens `transition: all`, nergens `ease-in`, nergens `scale(0)`.
-- Elke hover-beweging zit achter `@media (hover:hover) and (pointer:fine)`, zodat een tik op gsm geen valse hover afvuurt.
-- `prefers-reduced-motion` haalt de verplaatsing weg maar houdt het rustige opdoemen — zachter, niet nul.
-- Reveals vuren **één keer**; terugscrollen animeert niet opnieuw.
-
-**Tweaks-paneel** (rechtsonder, volledig verborgen wanneer dicht): zet de beweging op
-Rustig / Normaal / Expressief, of speel de animaties opnieuw af. Handig om live te
-tonen aan een klant. De keuze wordt onthouden.
-
-### Twee valkuilen die hierin zijn opgelost
-
-1. **Positie en clip-path in één keer wijzigen animeert niet.** Zet je een element
-   tegelijk op `position:absolute` én geef je het een nieuwe `clip-path`, dan heeft de
-   browser geen vastgelegde beginstaat en springt het zonder overgang naar het eindpunt.
-   De uitgang gebeurt daarom in twee stappen: eerst `.p-exit-pos` (alleen de positie),
-   een reflow, en pas dan `.p-exit` (de animatie).
-2. **`requestAnimationFrame` vuurt niet in een achtergrondtab.** Zonder vangnet blijft
-   het binnenkomende paneel dichtgerold hangen. Naast de rAF staat daarom een
-   `setTimeout(..., 60)`; wie het eerst is, wint.
-
-### Wat nog met eigen ogen bekeken moet worden
-
-De voorbeeldpagina is hier getest in een venster dat niet schildert: de overgangen
-worden er wél aangemaakt (juiste duur en curve, gecontroleerd), maar hun klok loopt
-niet, dus het afspelen zelf is niet bekeken. Open `index.html` in een echte browser
-en klik een paar keer tussen de tabjes. Voelt de 380ms te traag of te snel, zet dan
-`--dur-panel` bij (bovenaan het motion-blok), of gebruik Tweaks → Expressief om het
-effect uitvergroot te zien.
+Eén moment, in de hero: de stift trekt de streep onder "binnenbrengen" en het
+prijskaartje valt op zijn pin. Verder beweegt er niets vanzelf. Met
+`prefers-reduced-motion` staat alles meteen op zijn plaats. Het oude
+Tweaks-paneel en de licht/donker-knop zijn weg: de kraam staat bij daglicht.
