@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T22:00:00Z",
+  "title": "Design System: ByRobbe",
+  "extensions": {
+    "colorMeta": {
+      "awning": { "role": "primary", "displayName": "Awning green", "canonical": "#0E5A3F", "tonalRamp": ["#062A1D","#0A4631","#0E5A3F","#126F4D","#2E8A66","#6FB394","#B4DAC8","#E6F3EC"] },
+      "fluo-yellow": { "role": "secondary", "displayName": "Fluo yellow", "canonical": "#F2FF4D", "tonalRamp": ["#3A3D0B","#6A7012","#A3AD1C","#D4E02A","#F2FF4D","#F6FF85","#FAFFB8","#FDFFE6"] },
+      "kraft": { "role": "tertiary", "displayName": "Kraft", "canonical": "#D2B288", "tonalRamp": ["#3A2B16","#5A4628","#86683F","#AE8B5E","#D2B288","#E2CBAC","#EFE2CF","#F9F3EA"] },
+      "canvas": { "role": "neutral", "displayName": "Awning canvas", "canonical": "#F3F5F1", "tonalRamp": ["#121612","#2B322D","#46514A","#7A857D","#C9D1C8","#E6EBE4","#F3F5F1","#FBFCFA"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings; second half may switch to marker." },
+      "marker": { "displayName": "Marker", "purpose": "Robbe's own words: card titles, asides, signature." },
+      "body": { "displayName": "Body", "purpose": "All running text." },
+      "label": { "displayName": "Label", "purpose": "Ticket tags and slip small print." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 1px rgba(0,0,0,.15), 0 14px 24px -14px rgba(0,0,0,.55)", "purpose": "Price cards." },
+      { "name": "photo", "value": "0 2px 3px rgba(0,0,0,.2), 0 24px 40px -18px rgba(0,0,0,.6)", "purpose": "Polaroid portrait." },
+      { "name": "button", "value": "0 2px 0 rgba(0,0,0,.25), 0 10px 22px -12px rgba(0,0,0,.55)", "purpose": "Buttons at rest." },
+      { "name": "slip", "value": "0 1px 2px rgba(0,0,0,.18), 0 30px 50px -30px rgba(0,0,0,.55)", "purpose": "Order slip." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Hover and entrances." },
+      { "name": "card-drop", "value": "900ms cubic-bezier(.34,1.45,.5,1)", "purpose": "Hero price card dropping onto its spike." },
+      { "name": "marker-draw", "value": "700ms cubic-bezier(.6,.05,.3,1)", "purpose": "Hero underline drawing." },
+      { "name": "fast", "value": "160ms", "purpose": "Hover and press feedback." }
+    ],
+    "breakpoints": [ { "name": "lg", "value": "1020px" }, { "name": "md", "value": "860px" }, { "name": "sm", "value": "640px" }, { "name": "xs", "value": "380px" } ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Yellow call to action with ink border.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Plan een gesprek</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid #121612;border-radius:3px;background:#F2FF4D;color:#121612;font:700 17px/1 'Schibsted Grotesk',sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 22px -12px rgba(0,0,0,.55);transition:transform 160ms cubic-bezier(.23,1,.32,1)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #121612;outline-offset:3px}" },
+    { "name": "Ink Button", "kind": "button", "refersTo": "button-ink", "description": "Form submit.",
+      "html": "<button class=\"ds-btn-ink\">Verstuur je aanvraag</button>",
+      "css": ".ds-btn-ink{min-height:52px;padding:0 26px;border:2px solid #121612;border-radius:3px;background:#121612;color:#F2FF4D;font:700 17px/1 'Schibsted Grotesk',sans-serif;cursor:pointer}.ds-btn-ink:hover{background:#000}.ds-btn-ink:focus-visible{outline:3px solid #121612;outline-offset:3px}.ds-btn-ink:disabled{opacity:.6}" },
+    { "name": "Price Card", "kind": "card", "refersTo": "price-card", "description": "Fluo card with one promise.",
+      "html": "<article class=\"ds-card\"><h3>Perfect op gsm</h3><p>Daar begin ik mee, niet achteraf.</p></article>",
+      "css": ".ds-card{background:#F2FF4D;color:#121612;padding:22px;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 1px 1px rgba(0,0,0,.15),0 14px 24px -14px rgba(0,0,0,.55);max-width:320px}.ds-card h3{margin:0;font:700 26px/1.1 'Shantell Sans',cursive}.ds-card p{margin:8px 0 0;font:15.5px/1.5 'Schibsted Grotesk',sans-serif}" },
+    { "name": "Pick", "kind": "chip", "refersTo": "pick", "description": "Hero chip that pre-ticks the order slip.",
+      "html": "<button class=\"ds-pick\">Webshop</button>",
+      "css": ".ds-pick{min-height:46px;padding:0 18px;border:0;border-radius:3px;background:#F3F5F1;color:#121612;font:600 15.5px/1 'Schibsted Grotesk',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.22);cursor:pointer}.ds-pick:hover{background:#F2FF4D;transform:translateY(-2px) rotate(-1deg)}.ds-pick:focus-visible{outline:3px solid #F2FF4D;outline-offset:3px}" },
+    { "name": "Input", "kind": "input", "refersTo": "input", "description": "Field on the kraft slip.",
+      "html": "<input class=\"ds-input\" placeholder=\"Je naam\">",
+      "css": ".ds-input{min-height:50px;padding:12px 14px;background:#FFFDF8;border:2px solid #121612;border-radius:3px;font:500 16.5px/1.4 'Schibsted Grotesk',sans-serif;color:#121612}.ds-input:focus-visible{outline:none;box-shadow:0 0 0 4px #F2FF4D,0 0 0 6px #121612}" },
+    { "name": "Ticket", "kind": "card", "refersTo": "ticket", "description": "Numbered step as a queue ticket.",
+      "html": "<div class=\"ds-ticket\"><span>1</span><h3>Gesprek</h3></div>",
+      "css": ".ds-ticket{background:#F3F5F1;color:#121612;padding:22px;max-width:260px;-webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px) right/51% 100% no-repeat}.ds-ticket span{font:800 64px/.8 'Shantell Sans',cursive;color:#0E5A3F}.ds-ticket h3{margin:16px 0 0;font:800 24px/1.1 'Schibsted Grotesk',sans-serif}" }
+  ],
+  "narrative": {
+    "northStar": "De marktkraam",
+    "overview": "The site is Robbe's stall at the Limburg weekly market. You buy from the person who made it, face to face: the awning overhead, the price cards he lettered himself, the order you place at the counter.",
+    "keyCharacteristics": ["Awning green fields with a scalloped, striped valance edge.","Fluo price cards (yellow, pink, orange, white) lettered in marker, slightly tilted, taped or spiked.","Printed grotesk at heavy weights for headlines; marker only for Robbe's own words.","The order slip (kraft paper) is the conversion and the page's close.","One authored motion moment in the hero; everything else stands still."],
+    "rules": [
+      { "name": "The Shade Rule", "body": "Green is a field, not an accent: it fills whole sections edge to edge or it is not used.", "section": "colors" },
+      { "name": "The Card Rule", "body": "Fluo colours only ever appear as card stock or as the primary action; they never tint text on canvas.", "section": "colors" }
+    ],
+    "dos": ["Do let awning green fill whole sections and keep text on it in #F3F6F1 or #BFD6C9.","Do keep marker type for Robbe's own words and card titles, and print every fact.","Do keep real material only: Robbe's photo, real contact details, labelled concepts once example work returns.","Do keep motion to the hero moment (marker underline drawing, card dropping onto its spike) and respect reduced motion."],
+    "donts": ["Don't add eyebrows or kicker labels above headings.","Don't use fluo colours as text on canvas or as small accents scattered around.","Don't add stock photos, invented reviews, client logos or numbers that are not true.","Don't add scroll-triggered fades to every section."]
+  }
+}

@@ -1,6 +1,15 @@
 # Agent-skills die per ongeluk in deze map zijn geïnstalleerd
 .agents/
-.claude/
+.claude/*
+# Impeccable (design-skill) wél meenemen, zodat elke sessie hem heeft
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable/
+!.claude/agents/
+!.claude/settings.json
+.impeccable/config.local.json
+.impeccable/cache/
+.impeccable/hook.cache.json
 skills-lock.json
 
 # OS
