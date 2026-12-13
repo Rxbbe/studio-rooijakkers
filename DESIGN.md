@@ -21,7 +21,7 @@ colors:
 typography:
   display:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(44px, 7.4vw, 96px)"
+    fontSize: "clamp(34px, 13.2cqi, 92px)"
     fontWeight: 900
     lineHeight: 0.95
     letterSpacing: "-0.035em"
@@ -115,7 +115,7 @@ Two voices carry it. What Robbe "writes" is set in a marker hand on fluo card; e
 A committed palette: awning green carries large fields, fluo cards carry the promises, kraft carries the order.
 
 ### Primary
-- **Awning green** (#0E5A3F): hero, steps band, page shade under the awning. Hero overlays faint stripes in the same green.
+- **Awning green** (#0E5A3F): hero, steps band, page shade under the awning. The hero is flat; stripes belong to the valance only.
 - **Awning top** (#126F4D): the sticky nav and the green stripes of the valance, a step lighter than the shade below.
 - **Awning deep** (#0A4631): footer.
 
@@ -137,7 +137,7 @@ A committed palette: awning green carries large fields, fluo cards carry the pro
 **Marker font:** Shantell Sans (self-hosted variable, 300–800). Reads as Robbe's own handwriting in marker.
 
 ### Hierarchy
-- **Display** (900, clamp 44–96px, line-height .95, -0.035em): the hero headline only.
+- **Display** (900, 13.2% of its column, 34–92px, line-height .95, -0.035em): the hero headline only. It scales with its own column so the longest word always fits.
 - **Headline** (900, clamp 36–64px, line-height 1, -0.03em): section headings; the second half of a heading may switch to marker at .86em.
 - **Marker title** (700–800, 24–38px): card titles, "Wat mag het zijn?", signature, small asides.
 - **Body** (400, 17px, line-height 1.6, measure about 34em): all running text.
@@ -171,7 +171,7 @@ Almost square: 2–3px corners everywhere. Shapes come from the market itself: s
 - **Do** let awning green fill whole sections and keep text on it in #F3F6F1 or #BFD6C9.
 - **Do** keep marker type for Robbe's own words and card titles, and print every fact.
 - **Do** keep real material only: Robbe's photo, real contact details, labelled concepts once example work returns.
-- **Do** keep motion to the hero moment (marker underline drawing, card dropping onto its spike) and respect reduced motion.
+- **Do** keep motion to the hero moment (marker underline drawing, card dropping onto its spike) with ease-out curves, no bounce, and respect reduced motion.
 ### Don't:
 - **Don't** add eyebrows or kicker labels above headings.
 - **Don't** use fluo colours as text on canvas or as small accents scattered around.

@@ -24,7 +24,7 @@
     ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Hover and entrances." },
-      { "name": "card-drop", "value": "900ms cubic-bezier(.34,1.45,.5,1)", "purpose": "Hero price card dropping onto its spike." },
+      { "name": "card-drop", "value": "760ms cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Hero price card dropping onto its spike." },
       { "name": "marker-draw", "value": "700ms cubic-bezier(.6,.05,.3,1)", "purpose": "Hero underline drawing." },
       { "name": "fast", "value": "160ms", "purpose": "Hover and press feedback." }
     ],
@@ -58,7 +58,7 @@
       { "name": "The Shade Rule", "body": "Green is a field, not an accent: it fills whole sections edge to edge or it is not used.", "section": "colors" },
       { "name": "The Card Rule", "body": "Fluo colours only ever appear as card stock or as the primary action; they never tint text on canvas.", "section": "colors" }
     ],
-    "dos": ["Do let awning green fill whole sections and keep text on it in #F3F6F1 or #BFD6C9.","Do keep marker type for Robbe's own words and card titles, and print every fact.","Do keep real material only: Robbe's photo, real contact details, labelled concepts once example work returns.","Do keep motion to the hero moment (marker underline drawing, card dropping onto its spike) and respect reduced motion."],
+    "dos": ["Do let awning green fill whole sections and keep text on it in #F3F6F1 or #BFD6C9.","Do keep marker type for Robbe's own words and card titles, and print every fact.","Do keep real material only: Robbe's photo, real contact details, labelled concepts once example work returns.","Do keep motion to the hero moment (marker underline drawing, card dropping onto its spike) with ease-out curves, no bounce, and respect reduced motion."],
     "donts": ["Don't add eyebrows or kicker labels above headings.","Don't use fluo colours as text on canvas or as small accents scattered around.","Don't add stock photos, invented reviews, client logos or numbers that are not true.","Don't add scroll-triggered fades to every section."]
   }
 }
