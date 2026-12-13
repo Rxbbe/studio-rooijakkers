@@ -175,7 +175,7 @@ p{ text-wrap:pretty; }
 @media (hover:hover){ .callink:hover span{ border-color:var(--accent); } }
 
 /* het kraamtafereel: Robbe achter de kraam, prijskaart ervoor */
-.stall{ position:relative; justify-self:end; width:min(100%, 430px); padding-bottom:110px; }
+.stall{ position:relative; justify-self:end; width:min(100%, 430px); padding-bottom:230px; }
 .stall__photo{
   position:relative; width:78%; margin-left:auto;
   border:8px solid var(--canvas); border-bottom-width:46px; border-radius:2px;
@@ -415,6 +415,9 @@ html.js.go .stall__photo{ opacity:1; transform:rotate(2.2deg); transition:transf
   .steps{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .about{ grid-template-columns:1fr; gap:var(--s5); }
   .intake__grid{ grid-template-columns:1fr; gap:var(--s5); }
+}
+@media (min-width: 861px) and (max-width: 1020px){
+  .stall{ padding-bottom:330px; }
 }
 @media (max-width: 860px){
   .hero{ padding:76px 0 var(--s6); }
