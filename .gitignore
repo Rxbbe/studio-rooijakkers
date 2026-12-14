@@ -5,6 +5,7 @@
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/impeccable/
+!.claude/skills/design-taste-frontend/
 !.claude/agents/
 !.claude/settings.json
 .impeccable/config.local.json
@@ -24,3 +25,6 @@ desktop.ini
 # Logs en tijdelijke bestanden
 *.log
 node_modules/
+
+# taste-skill werkmap
+.taste-skill/
