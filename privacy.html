@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacyverklaring · ByRobbe</title>
+<meta name="description" content="Hoe ByRobbe omgaat met je persoonsgegevens: wat ik bewaar als je het contactformulier invult, waarom, hoe lang, en welke rechten je hebt.">
+<link rel="canonical" href="https://byrobbe.be/privacy">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1E1B18">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ByRobbe">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Privacyverklaring · ByRobbe">
+<meta property="og:description" content="Hoe ByRobbe omgaat met je persoonsgegevens.">
+<meta property="og:url" content="https://byrobbe.be/privacy">
+<meta property="og:image" content="https://byrobbe.be/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;
+  src:url("/assets/fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;
+  src:url("/assets/fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;
+  src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("/assets/fonts/albert-sans-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("/assets/fonts/albert-sans-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF;}
+:root{
+  --shade:#1E1B18; --shade-deep:#151310; --shade-line:#3A342E; --on-shade:#F7F4EF; --on-shade-2:#D2C9BD;
+  --canvas:#F7F4EF; --paper:#FFFDF9; --ink:#1E1B18; --ink-2:#5A5249; --line:#D2C9BD;
+  --accent:#D96B43; --accent-ink:#A94A26;
+  --sans:"Albert Sans","Helvetica Neue",Arial,sans-serif; --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --r:3px; --scallop:44px;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--canvas); color:var(--ink); font:400 17px/1.65 var(--sans); -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-underline-offset:.22em; text-decoration-thickness:1.5px; }
+:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; border-radius:2px; }
+.nav :focus-visible, .foot :focus-visible{ outline-color:var(--accent); }
+.wrap{ width:min(760px, 100% - 40px); margin-inline:auto; }
+.skip{ position:absolute; left:12px; top:-60px; z-index:50; background:var(--accent); color:var(--ink); padding:10px 14px; font-weight:700; border-radius:var(--r); }
+.skip:focus{ top:12px; }
+.nav{ background:var(--shade); color:var(--on-shade); position:relative; }
+.nav__in{ display:flex; align-items:center; gap:16px; min-height:68px; width:min(1180px, 100% - 40px); margin-inline:auto; }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--on-shade); margin-right:auto; }
+.brand img{ width:34px; height:auto; }
+.brand b{ font:700 23px/1 var(--sans); letter-spacing:-.02em; }
+.back{ font-weight:600; font-size:15.5px; text-decoration:none; color:var(--on-shade); border-bottom:2px solid transparent; padding:6px 0; }
+@media (hover:hover){ .back:hover{ border-bottom-color:var(--accent); } }
+.lang{ font:700 13px/1 var(--sans); letter-spacing:.06em; color:var(--on-shade); background:transparent; border:1.5px solid var(--shade-line); border-radius:var(--r); min-height:40px; min-width:44px; padding:0 10px; cursor:pointer; }
+.valance{ height:30px; position:absolute; left:0; right:0; top:100%;
+  background:repeating-linear-gradient(90deg, var(--accent) 0 var(--scallop), var(--canvas) var(--scallop) calc(var(--scallop)*2));
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 8px no-repeat, radial-gradient(circle at 50% 0, #000 calc(var(--scallop)/2 - .5px), transparent calc(var(--scallop)/2)) 0 8px/var(--scallop) 22px repeat-x;
+          mask:linear-gradient(#000,#000) 0 0/100% 8px no-repeat, radial-gradient(circle at 50% 0, #000 calc(var(--scallop)/2 - .5px), transparent calc(var(--scallop)/2)) 0 8px/var(--scallop) 22px repeat-x;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.18)); }
+main{ padding:104px 0 96px; }
+h1{ font:600 clamp(38px, 6vw, 60px)/1.04 var(--serif); letter-spacing:-.025em; margin:0; }
+.upd{ margin:14px 0 0; color:var(--ink-2); font-size:15px; }
+.intro{ margin:28px 0 0; font-size:19px; line-height:1.55; }
+h2{ font:600 clamp(24px, 3vw, 30px)/1.15 var(--serif); letter-spacing:-.015em; margin:52px 0 0; padding-top:20px; border-top:1.5px solid var(--line); }
+p, ul, dl{ margin:14px 0 0; }
+ul{ padding-left:1.2em; }
+li + li{ margin-top:6px; }
+.card{ margin-top:18px; padding:20px 22px; background:var(--paper); border:1.5px solid var(--ink); border-radius:var(--r); }
+.card dl{ margin:0; display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; }
+.card dt{ font-weight:700; }
+.card dd{ margin:0; }
+table{ width:100%; border-collapse:collapse; margin-top:16px; font-size:15.5px; }
+th, td{ text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1.5px solid var(--line); }
+th{ font-weight:700; }
+.foot{ background:var(--shade-deep); color:var(--on-shade-2); padding:40px 0; font-size:15px; }
+.foot .wrap{ width:min(1180px, 100% - 40px); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; }
+.foot a{ color:var(--on-shade); text-decoration:none; }
+@media (hover:hover){ .foot a:hover{ text-decoration:underline; } }
+@media (max-width:640px){
+  body{ font-size:16.5px; }
+  .wrap{ width:calc(100% - 32px); }
+  .back{ display:none; }
+  .card dl{ grid-template-columns:1fr; gap:2px; }
+  .card dd{ margin-bottom:8px; }
+  table, thead, tbody, tr, th, td{ display:block; }
+  thead{ display:none; }
+  tr{ padding:10px 0; border-bottom:1.5px solid var(--line); }
+  td{ border:0; padding:2px 0; }
+  td:first-child{ font-weight:700; }
+}
+[hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud"><span data-l="nl">Naar de inhoud</span><span data-l="en" hidden>Skip to content</span></a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="/" aria-label="ByRobbe, naar de startpagina"><img src="/assets/byrobbe-mark-light.svg" alt="" width="34" height="40"><b>ByRobbe</b></a>
+    <a class="back" href="/"><span data-l="nl">← Terug naar de site</span><span data-l="en" hidden>← Back to the site</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
+  </div>
+  <div class="valance" aria-hidden="true"></div>
+</header>
+
+<main id="inhoud">
+<!-- ════════════════ NEDERLANDS ════════════════ -->
+<article class="wrap" data-l="nl" lang="nl">
+  <h1>Privacyverklaring</h1>
+  <p class="upd">Laatst bijgewerkt op 14 december 2026</p>
+  <p class="intro">Als je me contacteert, vertrouw je me je gegevens toe. Hier lees je in gewone taal wat ik daarmee doe. Kort samengevat: ik gebruik ze alleen om je te antwoorden en met je samen te werken, ik verkoop niets door, en deze site gebruikt geen tracking of cookies.</p>
+
+  <h2>Wie is verantwoordelijk?</h2>
+  <p>Deze website is van ByRobbe, de eenmanszaak van Robbe Rooijakkers. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens.</p>
+  <div class="card">
+    <dl>
+      <dt>Naam</dt><dd>Robbe Rooijakkers, handelend als ByRobbe</dd>
+      <dt>Adres</dt><dd>Hamont-Achel, België</dd>
+      <dt>Ondernemingsnummer</dt><dd>BE 1046.223.687</dd>
+      <dt>E-mail</dt><dd><a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a></dd>
+      <dt>Telefoon</dt><dd><a href="tel:+32487294502">+32 487 29 45 02</a></dd>
+    </dl>
+  </div>
+
+  <h2>Welke gegevens verwerk ik, en waarom?</h2>
+  <table>
+    <thead><tr><th>Wat</th><th>Waarom</th><th>Rechtsgrond (AVG)</th></tr></thead>
+    <tbody>
+      <tr><td>Wat je invult in het contactformulier: naam, naam van je zaak, e-mailadres, telefoonnummer, wat je nodig hebt, je bericht en wanneer ik je best bel.</td><td>Om je aanvraag te beantwoorden, je terug te bellen of te mailen, en je een voorstel te maken.</td><td>Stappen die jij vraagt vóór een eventuele overeenkomst (art. 6.1.b)</td></tr>
+      <tr><td>Wat je me zelf stuurt per e-mail of telefoon.</td><td>Om je te antwoorden en, als we samenwerken, je project uit te voeren.</td><td>Overeenkomst of stappen daarvoor (art. 6.1.b)</td></tr>
+      <tr><td>Als je klant wordt: je facturatiegegevens (naam, adres, ondernemings- of btw-nummer).</td><td>Om te factureren en mijn boekhouding bij te houden.</td><td>Wettelijke verplichting (art. 6.1.c)</td></tr>
+      <tr><td>Technische gegevens bij elk bezoek: IP-adres, browser, tijdstip en opgevraagde pagina, in de serverlogs van mijn hostingpartij.</td><td>Om de site veilig en bereikbaar te houden en misbruik te weren.</td><td>Gerechtvaardigd belang (art. 6.1.f)</td></tr>
+    </tbody>
+  </table>
+  <p>Je hoeft me niet meer te vertellen dan nodig. Velden die je leeg mag laten, zijn als optioneel aangeduid.</p>
+
+  <h2>Cookies en statistieken</h2>
+  <p>Deze website plaatst geen cookies en gebruikt geen analytics, advertentienetwerken of social-media-pixels. De lettertypes staan op mijn eigen server, dus er gaat bij je bezoek niets naar Google Fonts.</p>
+  <p>Als je op de taalknop drukt, onthoudt je browser je keuze (Nederlands of Engels) in zijn lokale opslag. Dat blijft op je eigen toestel, wordt niet naar mij gestuurd, en je kan het wissen via de instellingen van je browser.</p>
+
+  <h2>Wie krijgt je gegevens te zien?</h2>
+  <p>Ik verkoop of verhuur je gegevens nooit. Om de site en het formulier te laten werken, gebruik ik een paar diensten die gegevens in mijn opdracht verwerken:</p>
+  <ul>
+    <li><strong>Vercel Inc.</strong> (Verenigde Staten) host de website en houdt de serverlogs bij.</li>
+    <li><strong>FormSubmit</strong> stuurt wat je in het formulier invult door naar mijn mailbox. Volgens zijn eigen privacybeleid bewaart FormSubmit de inhoud van formulieren niet.</li>
+    <li><strong>Google</strong> (Gmail) is de mailbox waarin je aanvraag en onze e-mails terechtkomen.</li>
+  </ul>
+  <p>Werk ik met je samen, dan kan ik je gegevens ook delen met mijn boekhouder of met de overheid als de wet dat vereist.</p>
+
+  <h2>Gegevens buiten Europa</h2>
+  <p>Sommige van deze diensten zijn Amerikaanse bedrijven. Vercel en Google zijn gecertificeerd onder het EU-VS Data Privacy Framework, waarmee de Europese Commissie heeft beslist dat de bescherming van je gegevens daar volstaat. Waar dat niet geldt, gebeurt de doorgifte op basis van de standaardcontractbepalingen van de Europese Commissie.</p>
+
+  <h2>Hoe lang bewaar ik je gegevens?</h2>
+  <ul>
+    <li><strong>Aanvraag zonder samenwerking:</strong> tot 12 maanden na ons laatste contact, zodat ik je vraag kan terugvinden als je later toch verder wil. Daarna verwijder ik ze.</li>
+    <li><strong>Klanten:</strong> zolang we samenwerken. Facturen en boekhoudstukken bewaar ik zolang de Belgische wet dat vereist (momenteel tot 10 jaar).</li>
+    <li><strong>Serverlogs:</strong> een beperkte tijd, volgens de standaardtermijnen van Vercel.</li>
+  </ul>
+
+  <h2>Je rechten</h2>
+  <p>Je mag me altijd vragen om:</p>
+  <ul>
+    <li>in te kijken welke gegevens ik van je heb;</li>
+    <li>ze te verbeteren als ze niet kloppen;</li>
+    <li>ze te wissen, tenzij ik ze wettelijk moet bewaren;</li>
+    <li>het gebruik ervan te beperken;</li>
+    <li>ze in een gangbaar formaat te krijgen, om ze aan iemand anders te geven;</li>
+    <li>bezwaar te maken tegen een verwerking die op mijn gerechtvaardigd belang steunt.</li>
+  </ul>
+  <p>Stuur daarvoor gewoon een mail naar <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>. Ik antwoord binnen een maand, meestal veel sneller. Ik kan je vragen om te bevestigen wie je bent, zodat ik je gegevens niet aan iemand anders geef.</p>
+  <p>Ben je niet tevreden over hoe ik met je gegevens omga? Laat het me eerst weten, dan zoeken we het samen uit. Je hebt ook altijd het recht om klacht in te dienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">www.gegevensbeschermingsautoriteit.be</a>.</p>
+
+  <h2>Beveiliging</h2>
+  <p>De site loopt volledig over een versleutelde verbinding (https). Ik bewaar je gegevens enkel in beveiligde accounts waar alleen ik toegang toe heb, en ik gebruik ze niet voor geautomatiseerde beslissingen of profilering.</p>
+
+  <h2>Wijzigingen</h2>
+  <p>Verandert er iets aan hoe ik met gegevens omga, bijvoorbeeld omdat ik een nieuwe dienst ga gebruiken, dan pas ik deze verklaring aan. De datum bovenaan toont wanneer dat het laatst gebeurde.</p>
+</article>
+
+<!-- ════════════════ ENGLISH ════════════════ -->
+<article class="wrap" data-l="en" lang="en" hidden>
+  <h1>Privacy statement</h1>
+  <p class="upd">Last updated 14 December 2026</p>
+  <p class="intro">When you contact me, you trust me with your details. This page explains in plain language what I do with them. In short: I only use them to reply to you and to work with you, I never sell anything on, and this site uses no tracking or cookies.</p>
+
+  <h2>Who is responsible?</h2>
+  <p>This website belongs to ByRobbe, the sole proprietorship of Robbe Rooijakkers. I am the controller of your personal data.</p>
+  <div class="card">
+    <dl>
+      <dt>Name</dt><dd>Robbe Rooijakkers, trading as ByRobbe</dd>
+      <dt>Address</dt><dd>Hamont-Achel, Belgium</dd>
+      <dt>Company number</dt><dd>BE 1046.223.687</dd>
+      <dt>Email</dt><dd><a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+32487294502">+32 487 29 45 02</a></dd>
+    </dl>
+  </div>
+
+  <h2>What data do I process, and why?</h2>
+  <table>
+    <thead><tr><th>What</th><th>Why</th><th>Legal basis (GDPR)</th></tr></thead>
+    <tbody>
+      <tr><td>What you enter in the contact form: name, business name, email address, phone number, what you need, your message and when it suits you to be called.</td><td>To answer your request, call or email you back, and prepare a proposal.</td><td>Steps you ask for before a possible contract (Art. 6(1)(b))</td></tr>
+      <tr><td>Whatever you send me yourself by email or phone.</td><td>To reply to you and, if we work together, to carry out your project.</td><td>Contract or steps towards it (Art. 6(1)(b))</td></tr>
+      <tr><td>If you become a client: your billing details (name, address, company or VAT number).</td><td>To invoice you and keep my accounts.</td><td>Legal obligation (Art. 6(1)(c))</td></tr>
+      <tr><td>Technical data on every visit: IP address, browser, time and requested page, in my hosting provider's server logs.</td><td>To keep the site secure and available and to prevent abuse.</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>
+    </tbody>
+  </table>
+  <p>You don't have to tell me more than needed. Fields you may leave empty are marked as optional.</p>
+
+  <h2>Cookies and statistics</h2>
+  <p>This website sets no cookies and uses no analytics, ad networks or social media pixels. The fonts are served from my own server, so nothing is sent to Google Fonts when you visit.</p>
+  <p>When you press the language button, your browser remembers your choice (Dutch or English) in its local storage. That stays on your own device, is never sent to me, and you can clear it in your browser settings.</p>
+
+  <h2>Who gets to see your data?</h2>
+  <p>I never sell or rent out your data. To run the site and the form, I use a few services that process data on my behalf:</p>
+  <ul>
+    <li><strong>Vercel Inc.</strong> (United States) hosts the website and keeps the server logs.</li>
+    <li><strong>FormSubmit</strong> forwards what you enter in the form to my inbox. According to its own privacy policy, FormSubmit does not store the content of forms.</li>
+    <li><strong>Google</strong> (Gmail) is the inbox where your request and our emails arrive.</li>
+  </ul>
+  <p>If we work together, I may also share your details with my accountant, or with the authorities where the law requires it.</p>
+
+  <h2>Data outside Europe</h2>
+  <p>Some of these services are American companies. Vercel and Google are certified under the EU-U.S. Data Privacy Framework, for which the European Commission has decided that your data is adequately protected. Where that does not apply, transfers rely on the European Commission's standard contractual clauses.</p>
+
+  <h2>How long do I keep your data?</h2>
+  <ul>
+    <li><strong>Requests that don't lead to a project:</strong> up to 12 months after our last contact, so I can find your question if you want to continue later. Then I delete it.</li>
+    <li><strong>Clients:</strong> for as long as we work together. Invoices and accounting records are kept as long as Belgian law requires (currently up to 10 years).</li>
+    <li><strong>Server logs:</strong> for a limited time, according to Vercel's standard retention periods.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>You can always ask me to:</p>
+  <ul>
+    <li>show you what data I hold about you;</li>
+    <li>correct it if it's wrong;</li>
+    <li>delete it, unless I am legally required to keep it;</li>
+    <li>restrict how it's used;</li>
+    <li>give it to you in a common format, so you can pass it on to someone else;</li>
+    <li>stop a processing that relies on my legitimate interest.</li>
+  </ul>
+  <p>Just send an email to <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>. I reply within one month, usually much sooner. I may ask you to confirm who you are, so I don't hand your data to someone else.</p>
+  <p>Not happy with how I handle your data? Please tell me first and we'll sort it out together. You also always have the right to lodge a complaint with the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit), Drukpersstraat 35, 1000 Brussels, <a href="https://www.dataprotectionauthority.be" rel="noopener">www.dataprotectionauthority.be</a>.</p>
+
+  <h2>Security</h2>
+  <p>The whole site runs over an encrypted connection (https). I only keep your data in secured accounts that only I can access, and I never use it for automated decisions or profiling.</p>
+
+  <h2>Changes</h2>
+  <p>If anything changes in how I handle data, for example because I start using a new service, I'll update this statement. The date at the top shows when that last happened.</p>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">© <span id="yr">2026</span> ByRobbe · <span data-l="nl">Ondernemingsnummer</span><span data-l="en" hidden>Company number</span> BE 1046.223.687</p>
+    <p style="margin:0"><a href="/"><span data-l="nl">Terug naar byrobbe.be</span><span data-l="en" hidden>Back to byrobbe.be</span></a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById("lang");
+  function setLang(lang){
+    document.querySelectorAll("[data-l]").forEach(function(el){ el.hidden = el.getAttribute("data-l") !== lang; });
+    document.documentElement.lang = lang;
+    document.title = lang === "en" ? "Privacy statement · ByRobbe" : "Privacyverklaring · ByRobbe";
+    btn.textContent = lang === "en" ? "NL" : "EN";
+    btn.setAttribute("lang", lang === "en" ? "nl" : "en");
+    btn.setAttribute("aria-label", lang === "en" ? "Schakel naar Nederlands" : "Switch to English");
+    try{ localStorage.setItem("sr-lang", lang); }catch(e){}
+  }
+  var cur = "nl";
+  var q = new URLSearchParams(location.search).get("lang");
+  if(q === "en" || q === "nl") cur = q;
+  else { try{ cur = localStorage.getItem("sr-lang") || "nl"; }catch(e){} }
+  if(cur === "en") setLang("en");
+  btn.addEventListener("click", function(){ cur = cur === "en" ? "nl" : "en"; setLang(cur); });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

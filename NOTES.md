@@ -21,18 +21,21 @@ gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
    kinesist: online afspraken; restaurant: menukaart + reserveren).
    De bakkerij staat er al volledig in als sjabloon.
 
-3. **Echte gegevens** — ingevuld op twee na:
+3. **Echte gegevens** — bijna volledig:
    - ✅ e-mail `robbe.rooijakkers@gmail.com`, telefoon `+32 487 29 45 02`, regio Limburg
-   - ✅ BTW-regel verwijderd (nog geen KBO-inschrijving)
    - ✅ **foto** — `assets/robbe-rooijakkers.jpg`: portret in bruin pak (december 2026),
      bijgesneden tot 4:5 en verkleind naar 720×900 (scherp op retina, ±85 KB).
      Geen kleurfilter erop.
-   - ⬜ **ondernemingsnummer** — zodra je bij de KBO ingeschreven bent, moet dit
-     wettelijk terug op de site. De footer is de plek; de regel stond er al en is
-     nu weg, dus die kan er zo weer in.
+   - ✅ **ondernemingsnummer** BE 1046.223.687 staat in de footer en in de privacyverklaring.
+   - ✅ **adres** — op Robbes vraag staat enkel "Hamont-Achel" op de site (privacyverklaring en footer).
+     De wet (WER art. XII.6) vraagt strikt genomen het volledige adres.
 
-4. **Voor livegang** — favicon, `og:image` voor deelbaarheid, en een
-   privacyverklaring (verplicht zodra het formulier persoonsgegevens verzamelt, GDPR).
+4. **Livegang** — favicon, `og:image`, privacyverklaring (`/privacy`), SEO-tags,
+   JSON-LD, `robots.txt`, `sitemap.xml` en `site.webmanifest` staan erin.
+   `vercel.json` zet nette URL's (`/privacy`) en beveiligingsheaders;
+   `.vercelignore` houdt werkbestanden (`.claude`, `.impeccable`, `*.md`) van de live site.
+   De iconen en de deelafbeelding zijn gegenereerd uit het logo en de foto
+   (`assets/icons/`, `assets/og-image.jpg`).
 
 ## Bewuste keuzes
 

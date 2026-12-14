@@ -4,9 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ByRobbe · Websites voor lokale zaken in Limburg</title>
-<meta name="description" content="Ik bouw heldere, snelle websites voor lokale zaken in Limburg. Je spreekt met de persoon die je site ook bouwt.">
+<meta name="description" content="Heldere, snelle websites voor lokale zaken in Limburg, met een vaste prijs en online in 2 tot 4 weken. Je spreekt met Robbe, die je site ook bouwt.">
+<link rel="canonical" href="https://byrobbe.be/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Robbe Rooijakkers">
 <meta name="theme-color" content="#1E1B18">
-<link rel="icon" href="assets/byrobbe-mark.svg" type="image/svg+xml">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Delen op sociale media (Open Graph / X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ByRobbe">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://byrobbe.be/">
+<meta property="og:title" content="ByRobbe · Websites die klanten binnenbrengen">
+<meta property="og:description" content="Heldere, snelle websites voor lokale zaken in Limburg. Vaste prijs, online in 2 tot 4 weken, uitleg in mensentaal.">
+<meta property="og:image" content="https://byrobbe.be/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ByRobbe: websites die klanten binnenbrengen. Portret van Robbe Rooijakkers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ByRobbe · Websites die klanten binnenbrengen">
+<meta name="twitter:description" content="Heldere, snelle websites voor lokale zaken in Limburg. Vaste prijs, online in 2 tot 4 weken.">
+<meta name="twitter:image" content="https://byrobbe.be/assets/og-image.jpg">
+
+<!-- Gestructureerde gegevens voor Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://byrobbe.be/#business",
+      "name": "ByRobbe",
+      "url": "https://byrobbe.be/",
+      "description": "Heldere, snelle websites voor lokale zaken in Limburg, met een vaste prijs en persoonlijk contact.",
+      "logo": "https://byrobbe.be/assets/icons/icon-512.png",
+      "image": "https://byrobbe.be/assets/og-image.jpg",
+      "telephone": "+32487294502",
+      "email": "robbe.rooijakkers@gmail.com",
+      "vatID": "BE1046223687",
+      "taxID": "1046.223.687",
+      "address": { "@type": "PostalAddress", "addressRegion": "Limburg", "addressCountry": "BE" },
+      "areaServed": { "@type": "AdministrativeArea", "name": "Limburg, België" },
+      "founder": { "@id": "https://byrobbe.be/#robbe" },
+      "knowsLanguage": ["nl", "en"],
+      "serviceType": ["Webdesign", "Websites bouwen", "Lokale SEO", "Webshops", "Online reserveren", "Website-onderhoud"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://byrobbe.be/#robbe",
+      "name": "Robbe Rooijakkers",
+      "jobTitle": "Webdesigner",
+      "image": "https://byrobbe.be/assets/robbe-rooijakkers.jpg",
+      "worksFor": { "@id": "https://byrobbe.be/#business" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://byrobbe.be/#website",
+      "url": "https://byrobbe.be/",
+      "name": "ByRobbe",
+      "inLanguage": "nl-BE",
+      "publisher": { "@id": "https://byrobbe.be/#business" }
+    }
+  ]
+}
+</script>
 <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
@@ -87,6 +154,8 @@ p{ text-wrap:pretty; }
 .wrap{ width:min(var(--wrap), 100% - 40px); margin-inline:auto; }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .hp-field{ position:absolute; left:-9999px; }
+.skip{ position:absolute; left:12px; top:-60px; z-index:50; background:var(--accent); color:var(--ink); padding:10px 14px; font-weight:700; border-radius:var(--r); text-decoration:none; }
+.skip:focus{ top:12px; }
 
 /* Robbes eigen stem: cursieve serif */
 .mk{ font-family:var(--serif); font-style:italic; font-weight:500; letter-spacing:-.01em; }
@@ -384,6 +453,7 @@ fieldset{ border:0; margin:0 0 var(--s3); padding:0; }
 .foot__in{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s3) var(--s5); align-items:end; }
 .foot .brand b{ font-size:26px; }
 .foot .brand svg{ width:40px; }
+.foot__legal{ margin-top:4px; font-size:14px; }
 .foot__links{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s4); }
 .foot a{ color:var(--on-shade); text-decoration:none; }
 @media (hover:hover){ .foot a:hover{ text-decoration:underline; } }
@@ -457,7 +527,7 @@ html.js.go .stall__photo{ opacity:1; transform:rotate(2.2deg); transition:transf
 </head>
 <body>
 
-<a class="sr" href="#contact">Naar het aanvraagformulier</a>
+<a class="skip" href="#contact" data-i18n="skip">Naar het aanvraagformulier</a>
 
 <!-- ══════════ LUIFEL / NAV ══════════ -->
 <header class="nav on-dark" id="nav">
@@ -639,7 +709,7 @@ html.js.go .stall__photo{ opacity:1; transform:rotate(2.2deg); transition:transf
 
         <div class="slip__send">
           <button class="btn btn--ink" type="submit"><span data-i18n="f.send">Verstuur je aanvraag</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="formnote" data-i18n="f.note">Je krijgt binnen één werkdag antwoord. Geen verkooppraatjes, geen nieuwsbrief.</p>
+          <p class="formnote"><span data-i18n="f.note">Je krijgt binnen één werkdag antwoord. Geen verkooppraatjes, geen nieuwsbrief.</span> <span data-i18n-html="f.privacy">Wat ik met je gegevens doe, lees je in de <a href="/privacy">privacyverklaring</a>.</span></p>
         </div>
         <p class="form-error" id="formErr" role="alert" data-i18n="f.fail">Het versturen lukte niet. Probeer het opnieuw, of mail rechtstreeks naar robbe.rooijakkers@gmail.com.</p>
       </form>
@@ -659,10 +729,12 @@ html.js.go .stall__photo{ opacity:1; transform:rotate(2.2deg); transition:transf
     <div>
       <a class="brand" href="#top" aria-label="ByRobbe, naar boven"><svg viewBox="28 25 187 218" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M30.0 153.8L30.0 65.5L48.7 65.5L67.5 65.5L67.8 46.2L68.0 27.0L111.3 27.0C143.5 27.1 156.5 27.4 162.3 28.5C210.4 37.0 228.4 96.8 193.4 131.5L186.0 138.9L190.3 141.9C196.6 146.2 204.7 155.4 208.1 162.1C213.6 173.1 214.0 176.5 214.0 210.7L214.0 242.0L193.6 242.0L173.2 242.0L166.9 233.8C163.4 229.3 160.2 225.2 159.9 224.7C159.5 224.2 156.4 226.1 152.9 228.9C145.6 234.8 138.8 238.3 130.4 240.5L124.6 242.0L77.3 242.0L30.0 242.0L30.0 153.8ZM122.3 226.0C130.7 224.7 139.1 220.5 144.3 215.2L148.8 210.5L127.9 183.5C100.2 147.8 100.4 148.0 97.5 148.0L95.0 148.0L95.0 140.5L95.0 133.0L105.8 133.0C119.1 133.0 125.6 131.3 131.1 126.3C145.1 113.6 141.9 91.5 125.0 83.6L120.5 81.5L82.8 81.2L45.0 80.9L45.0 107.0L45.0 133.0L56.5 133.0L68.0 133.0L68.0 140.5L68.0 147.9L56.8 148.2L45.5 148.5L45.2 186.5C45.1 207.4 45.2 225.1 45.5 225.7C46.0 227.3 113.1 227.5 122.3 226.0ZM198.5 202.5L198.5 178.5L195.3 171.8C191.2 163.1 185.2 156.7 177.6 153.0C171.6 150.0 158.6 147.0 157.4 148.3C157.0 148.7 158.1 150.5 159.8 152.4C171.3 165.5 175.4 186.1 170.0 203.2L167.9 210.0L174.7 218.5L181.5 227.0L190.0 226.8L198.5 226.5L198.5 202.5ZM156.7 184.9C155.5 167.3 142.5 152.2 125.8 149.1C123.1 148.7 121.0 148.5 121.0 148.7C121.0 149.1 136.4 169.3 149.5 186.1C152.8 190.3 155.9 193.5 156.4 193.2C156.9 193.0 157.0 189.2 156.7 184.9ZM162.5 131.5C175.7 128.0 185.4 120.0 191.7 107.3L195.5 99.6L195.5 88.0L195.5 76.4L191.7 68.7C185.4 56.0 174.0 46.8 161.2 44.1C157.9 43.4 142.3 43.0 119.4 43.0L82.9 43.0L83.2 54.3L83.5 65.5L105.0 66.0L126.5 66.5L132.0 69.2C154.6 80.4 162.6 107.3 149.4 128.2C148.1 130.2 147.0 132.2 147.0 132.5C147.0 133.6 156.8 132.9 162.5 131.5Z"/><path fill="var(--accent)" fill-rule="evenodd" d="M68.6 202.4C67.4 199.4 68.0 95.7 69.1 94.3C69.8 93.5 72.4 93.0 76.1 93.0L81.9 93.0L82.4 94.8C82.7 95.7 82.9 116.8 82.9 141.7C82.9 166.6 83.1 187.4 83.5 188.0C83.9 188.6 90.2 189.0 100.1 189.0C116.0 189.0 120.0 189.7 120.0 192.5C120.0 193.2 120.4 194.0 120.8 194.2C122.3 194.8 126.9 202.3 126.4 203.2C126.1 203.7 113.1 204.0 97.5 204.0L69.2 203.9L68.6 202.4ZM155.8 102.8C154.6 89.3 146.2 76.5 134.6 70.4C131.5 68.8 129.0 67.1 129.0 66.7C129.0 65.8 156.0 65.9 157.5 66.8C158.5 67.5 159.0 67.6 161.0 67.9C163.3 68.2 170.1 76.0 171.6 80.1C174.0 86.8 172.9 100.0 169.9 100.0C169.3 100.0 169.1 100.4 169.4 100.9C170.2 102.1 162.5 107.9 159.2 108.6L156.3 109.2L155.8 102.8Z"/></svg><b>ByRobbe</b></a>
       <p style="margin-top:10px">© <span id="yr">2026</span> ByRobbe · <span data-i18n="foot.region">Limburg, België</span></p>
+      <p class="foot__legal">Hamont-Achel · <span data-i18n="foot.kbo">Ondernemingsnummer</span> BE 1046.223.687</p>
     </div>
     <div class="foot__links">
       <a href="tel:+32487294502">+32 487 29 45 02</a>
       <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
+      <a href="/privacy" data-i18n="foot.privacy">Privacyverklaring</a>
     </div>
   </div>
 </footer>
@@ -714,7 +786,9 @@ var EN = {
   "f.send":"Send your request","f.note":"You'll hear back within one working day. No sales pitch, no newsletter.",
   "f.fail":"Sending didn't work. Please try again, or email robbe.rooijakkers@gmail.com directly.",
   "ok.t":"Thanks, your request was sent.","ok.p":"I'll read your message and get back to you within one working day.",
-  "foot.region":"Limburg, Belgium"
+  "foot.region":"Limburg, Belgium","foot.kbo":"Company number","foot.privacy":"Privacy statement",
+  "skip":"Skip to the request form",
+  "f.privacy":"How I handle your details is explained in the <a href=\"/privacy\">privacy statement</a>."
 };
 var NL = {};
 var els = document.querySelectorAll("[data-i18n],[data-i18n-html],[data-i18n-ph]");
@@ -789,10 +863,16 @@ form.addEventListener("submit", function(e){
   var err = document.getElementById("formErr");
   err.classList.remove("on");
   submit.disabled = true;
-  fetch(form.action, {
-    method:"POST", body:new FormData(form), headers:{ Accept:"application/json" }
-  }).then(function(r){
-    if(!r.ok) throw new Error("fail");
+  /* FormSubmit: de AJAX-variant van het adres antwoordt met JSON en staat verzoeken vanaf
+     deze site toe. Het gewone adres in action blijft als terugval zonder JavaScript. */
+  var data = {};
+  new FormData(form).forEach(function(v, k){ data[k] = data[k] ? data[k] + ", " + v : v; });
+  fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+    method:"POST", body:JSON.stringify(data),
+    headers:{ "Content-Type":"application/json", Accept:"application/json" }
+  }).then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
+  .then(function(res){
+    if(!res.ok || String(res.j.success) !== "true") throw new Error("fail");
     document.getElementById("slip").classList.add("sent");
     var ok = document.getElementById("ok");
     ok.classList.add("on"); ok.focus();

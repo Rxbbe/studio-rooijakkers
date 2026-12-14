@@ -1,0 +1,7 @@
+# Alleen de website zelf gaat online; werkbestanden blijven in de repo
+.claude
+.impeccable
+.agents
+*.md
+*.whl
+skills-lock.json
