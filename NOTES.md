@@ -2,12 +2,16 @@
 
 Open `index.html` in any browser. Geen build, geen dependencies.
 
-## Ontwerp: de marktkraam
+## Ontwerp: het bouwplan
 
-Het visuele systeem (kleuren, lettertypes, componenten, regels) staat in
-`DESIGN.md`. Alle kleuren en maten staan als CSS-variabelen bovenaan
-`index.html`. De lettertypes (Source Serif 4 en Albert Sans) staan zelf
-gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
+De site is één tekenblad: ivoor papier in een fijn espresso kader, met
+rasterverwijzingen A–D bovenaan en rijnummers langs de linkerrand, een
+titelhoek met het aanbod, een bestek van zeven punten, één espresso
+blauwdrukveld voor de werkwijze en het formulier als ingevuld aanvraagblad.
+Terracotta is het rode potlood: het sleutelwoord, de knoppen, de nummers.
+Het visuele systeem staat in `DESIGN.md`. Alle kleuren en maten staan als
+CSS-variabelen bovenaan `index.html`. De lettertypes (Source Serif 4 en
+Albert Sans) staan zelf gehost in `assets/fonts/`.
 
 ## Wat nog moet gebeuren (v1)
 
@@ -48,7 +52,7 @@ gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
 
 ## Beweging
 
-Eén moment, in de hero: de stift trekt de streep onder "binnenbrengen" en het
-prijskaartje valt op zijn pin. Verder beweegt er niets vanzelf. Met
+Eén moment, in de hero: het rode potlood trekt de streep onder "binnenbrengen"
+en de maatlijnen rond de foto tekenen zich uit. Verder beweegt er niets vanzelf. Met
 `prefers-reduced-motion` staat alles meteen op zijn plaats. Het oude
-Tweaks-paneel en de licht/donker-knop zijn weg: de kraam staat bij daglicht.
+Tweaks-paneel en de licht/donker-knop zijn weg.
