@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-type="service">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://byrobbe.be/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Robbe Rooijakkers">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
 <meta name="theme-color" content="#F7F4EF">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -77,6 +79,9 @@
 <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <style>
 /* Fonts: zelf gehost, geen verzoek naar Google (ook beter voor GDPR) */
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;
@@ -107,7 +112,7 @@
   /* ByRobbe-huisstijl: espresso, terracotta, steen, ivoor */
   --ink:        #1E1B18;   /* espresso: lijnwerk, tekst, het blauwdrukveld */
   --ink-deep:   #151310;
-  --ink-2:      #5A5249;   /* secundaire tekst op ivoor */
+  --ink-2:      #4A433B;   /* secundaire tekst op ivoor (7:1 of meer) */
   --ink-3:      #4A433B;   /* secundaire tekst op steen */
   --paper:      #F7F4EF;   /* ivoor: het tekenblad */
   --paper-2:    #FFFDF9;   /* invulvelden */
@@ -130,6 +135,10 @@
   --hair: 1px solid var(--ink);
   --hair-soft: 1px solid var(--stone);
 
+  /* aliassen voor de bewegingslaag (assets/motion) */
+  --bg: var(--paper); --card: var(--paper-2); --action: var(--accent); --action-ink: var(--ink);
+  --line-strong: var(--ink); --s-2: 8px; --r-btn: 2px; --ease: cubic-bezier(.2, .8, .2, 1);
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --fast: 160ms;
 }
@@ -148,7 +157,8 @@ h1,h2,h3,p,ol,ul,figure,fieldset{ margin:0; padding:0; }
 ol,ul{ list-style:none; }
 button,input,select,textarea{ font:inherit; color:inherit; }
 ::selection{ background:var(--accent); color:var(--ink); }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+.bp :focus-visible, .foot :focus-visible, .tcell--title :focus-visible{ outline-color:var(--paper); }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .skip{ position:absolute; left:16px; top:-60px; z-index:50; background:var(--ink); color:var(--paper); padding:10px 16px; text-decoration:none; }
 .skip:focus{ top:12px; }
@@ -177,16 +187,11 @@ button,input,select,textarea{ font:inherit; color:inherit; }
   display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 22px;
   background:var(--accent); color:var(--ink); border:var(--hair); border-radius:2px;
   font:700 16px/1 var(--sans); text-decoration:none; cursor:pointer;
-  transition:background-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
 }
-.btn svg{ width:18px; height:18px; transition:transform var(--fast) var(--ease-out); }
-.btn:hover{ background:var(--ink); color:var(--paper); }
-.btn:hover svg{ transform:translateX(3px); }
-.btn:active{ transform:translateY(1px); }
+.btn svg{ width:18px; height:18px; }
 .btn[disabled]{ opacity:.6; cursor:progress; }
-.btn--ink{ background:var(--ink); color:var(--paper); }
-.btn--ink:hover{ background:var(--accent); color:var(--ink); }
-.btn--sm{ min-height:40px; padding:0 16px; font-size:14px; }
+.btn--secondary{ background:transparent; color:var(--ink); }
+.btn--sm{ min-height:44px; padding:0 16px; font-size:14px; }
 
 /* ── navigatie ────────────────────────────────────────── */
 .nav{
@@ -198,20 +203,17 @@ button,input,select,textarea{ font:inherit; color:inherit; }
 .brand svg{ width:30px; height:35px; }
 .brand b{ font:700 21px/1 var(--sans); letter-spacing:-.01em; }
 .nav__links{ display:flex; gap:var(--s4); margin-left:auto; }
-.nav__links a{ font-size:15px; font-weight:500; text-decoration:none; padding:6px 0; border-bottom:1px solid transparent; }
-.nav__links a:hover{ border-bottom-color:var(--ink); }
-.lang{
-  background:none; border:var(--hair); border-radius:2px; width:44px; height:40px;
-  font:700 13px/1 var(--sans); letter-spacing:.06em; cursor:pointer;
-}
-.lang:hover{ background:var(--ink); color:var(--paper); }
+.nav__links a{ display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:500; text-decoration:none; }
+.lang{ min-height:44px; width:52px; padding:0; justify-content:center; font-size:13px; letter-spacing:.06em; }
 @media (max-width:860px){
   .nav__links{ display:none; }
   .lang{ margin-left:auto; }
 }
 @media (max-width:420px){
-  .nav__in{ gap:10px; height:64px; }
-  .nav .btn{ padding:0 12px; }
+  .nav__in{ gap:8px; height:64px; }
+  .nav .btn--primary{ padding:0 12px; font-size:13px; }
+  .lang{ width:44px; }
+  .brand b{ font-size:19px; }
 }
 
 /* ── rasterverwijzingen langs de rand ─────────────────── */
@@ -231,10 +233,19 @@ button,input,select,textarea{ font:inherit; color:inherit; }
 }
 .hero__copy{
   container-type:inline-size;
-  padding:clamp(40px, 5vw, 72px) var(--pad) clamp(40px, 4vw, 56px);
+  padding:clamp(40px, 5vw, 64px) var(--pad) clamp(32px, 4vw, 48px);
   border-right:var(--hair);
-  display:flex; flex-direction:column; justify-content:center;
+  display:flex; flex-direction:column; justify-content:flex-start;
 }
+.signoff{ margin-top:auto; padding-top:var(--s4); }
+.signoff .lbl{ display:block; }
+.signoff b{ display:block; margin-top:6px; font:600 20px/1.2 var(--serif); }
+.signoff .avail{ color:var(--ink-2); }
+@media (min-width:861px){
+  .hero{ min-height:calc(100svh - 73px); display:grid; grid-template-rows:auto 1fr auto; }
+  main.sheet > section:not(.hero){ min-height:calc(100svh - 73px); }
+}
+@media (max-width:860px){ .signoff{ margin-top:var(--s5); } }
 .hero h1{
   font:600 clamp(40px, 13.4cqi, 96px)/.98 var(--serif);
   letter-spacing:-.03em; text-wrap:balance;
@@ -246,21 +257,19 @@ button,input,select,textarea{ font:inherit; color:inherit; }
 .uline path{ fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; }
 .lede{ margin-top:var(--s4); max-width:34em; font-size:clamp(17px, 1.5vw, 19px); color:var(--ink-2); }
 .hero__acts{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4); margin-top:var(--s4); }
-.callink{ display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none; border-bottom:var(--hair); padding:4px 0; }
+.callink{ display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:600; text-decoration:none; }
 .callink svg{ width:18px; height:18px; }
-.callink:hover{ color:var(--accent-ink); border-color:var(--accent-ink); }
 
 /* foto als plaat met maatlijnen */
 .plate{
   padding:clamp(28px, 3vw, 40px) clamp(28px, 4vw, 56px) clamp(20px, 2.4vw, 32px) clamp(48px, 5vw, 72px);
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  display:flex; flex-direction:column; justify-content:flex-start; align-items:center;
+  padding-left:var(--pad); padding-top:max(0px, calc(clamp(40px, 5vw, 64px) - 34px));
 }
-.plate__fig{ width:100%; max-width:400px; }
+.plate__fig{ width:min(100%, calc((100svh - 400px) * .8)); min-width:min(100%, 300px); max-width:440px; }
 .plate__fig{ position:relative; margin-top:34px; }
-.plate__fig img{
-  width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%;
-  border:var(--hair);
-}
+.plate__img{ aspect-ratio:4/5; border:var(--hair); }
+.plate__img img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
 .dim{ position:absolute; color:var(--ink); }
 .dim svg{ width:100%; height:100%; overflow:visible; }
 .dim line{ stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
@@ -292,25 +301,26 @@ button,input,select,textarea{ font:inherit; color:inherit; }
 .tcell--title{ background:var(--ink); color:var(--paper); }
 .tcell--title .lbl{ position:static; display:block; padding:0; background:none; color:var(--on-ink-2); }
 .tcell--title strong{ display:block; margin-top:6px; font:600 clamp(22px, 2.1vw, 28px)/1.1 var(--serif); }
-.tcell--me, .order{ background:var(--stone); }
+.tcell--me{ background:var(--stone); }
 .tcell--me .lbl{ background:var(--stone); color:var(--ink-3); }
 .tcell--me b{ font-family:var(--serif); font-size:20px; }
 .avail{ display:flex; align-items:center; gap:6px; margin-top:8px; font-size:14px; font-weight:600; }
 .tcell .avail{ color:var(--ink-3); }
 .avail svg{ width:16px; height:16px; flex:none; color:var(--accent-ink); }
-.order{ grid-column:span 3; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:12px 20px; align-items:start; }
+.order{ margin-top:var(--s5); padding:20px; background:var(--stone); border:var(--hair); display:grid; gap:14px; }
 .order__q{ display:flex; flex-direction:column; gap:4px; }
 .order__q .ask{ font:italic 500 24px/1.15 var(--serif); }
 .order__q small{ font-size:14px; color:var(--ink-3); }
 .picks{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .pick{
   display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; text-align:left;
-  background:var(--paper); border:var(--hair); border-radius:2px; cursor:pointer;
+  background:transparent; border:var(--hair); border-radius:2px; cursor:pointer;
   font:500 15px/1.2 var(--sans);
   transition:background-color var(--fast) var(--ease-out);
 }
 .pick::before{ content:""; width:12px; height:12px; border:var(--hair); flex:none; }
 .pick:hover{ background:var(--paper-2); }
+.pick:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
 .pick:hover::before{ background:var(--accent); }
 
 @media (max-width:1020px){
@@ -319,7 +329,6 @@ button,input,select,textarea{ font:inherit; color:inherit; }
   .tcell--title{ grid-column:1 / -1; border-top:0; border-left:0; }
   .tcell:nth-child(2){ border-left:0; }
   .tcell--me{ grid-column:1 / -1; border-left:0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:8px 24px; }
-  .order{ grid-column:1 / -1; border-left:0; grid-template-columns:1fr; }
 }
 @media (max-width:860px){
   .hero__grid{ grid-template-columns:1fr; }
@@ -333,6 +342,7 @@ button,input,select,textarea{ font:inherit; color:inherit; }
   .tspec p, .tspec b{ display:inline; }
   .tspec b::after{ content:" · "; font-weight:400; color:var(--ink-2); }
   .picks{ grid-template-columns:1fr; }
+  .tspec .lbl{ position:static; display:block; padding:0; margin-bottom:6px; background:none; }
   .plate{ padding-left:56px; padding-right:24px; }
 }
 
@@ -348,7 +358,7 @@ main.sheet > .hero::after{ top:24px; }
 main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
 
 /* ── secties ──────────────────────────────────────────── */
-.sec{ padding-block:clamp(72px, 9vw, 128px); }
+.sec{ padding-block:clamp(72px, 8vw, 112px); }
 
 /* bestek: wat je krijgt */
 .spec{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s5) calc(var(--pad) * 2); align-items:start; }
@@ -357,14 +367,14 @@ main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
 .spec__list{ border-top:var(--hair); counter-reset:art; }
 .spec__list li{
   counter-increment:art;
-  display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1.4fr); gap:var(--s2) var(--s3);
-  padding:22px 0 24px; border-bottom:var(--hair);
+  display:grid; grid-template-columns:40px minmax(0,1fr) minmax(0,1.25fr); gap:var(--s2) var(--s3);
+  padding:16px 0 18px; border-bottom:var(--hair);
 }
 .spec__list li::before{
   content:counter(art); font:600 15px/1.9 var(--sans); color:var(--accent-ink);
   font-variant-numeric:tabular-nums;
 }
-.spec__list h3{ font:600 clamp(21px, 2vw, 26px)/1.2 var(--serif); letter-spacing:-.01em; }
+.spec__list h3{ font:600 clamp(20px, 1.7vw, 24px)/1.2 var(--serif); letter-spacing:-.01em; }
 .spec__list p{ color:var(--ink-2); font-size:16px; }
 @media (max-width:860px){
   .spec{ grid-template-columns:1fr; }
@@ -399,12 +409,11 @@ main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
   font:600 24px/1 var(--serif); font-variant-numeric:tabular-nums;
 }
 .phase:first-child .phase__n{ background:var(--accent); color:var(--ink); border-color:var(--accent); }
-.phase h3{ margin-top:var(--s3); font:600 clamp(24px, 2.4vw, 32px)/1.1 var(--serif); }
+.phase h3{ margin-top:var(--s3); font:600 clamp(20px, 1.7vw, 24px)/1.2 var(--serif); }
 .phase p{ margin-top:10px; color:var(--on-ink-2); font-size:16px; max-width:22em; }
 .tag{ display:inline-block; margin-top:14px; padding:3px 10px; border:1px solid var(--accent); color:var(--accent); font:600 13px/1.4 var(--sans); }
-.after{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4); margin-top:clamp(48px, 6vw, 72px); padding-top:var(--s4); border-top:1px solid var(--ink-line); }
+.after{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4); margin-top:clamp(48px, 6vw, 72px); }
 .after p{ color:var(--on-ink-2); }
-.bp .btn:hover{ background:var(--paper); color:var(--ink); }
 @media (max-width:860px){
   .phases{ grid-template-columns:1fr; gap:var(--s5); }
   .phases::before{ left:28px; right:auto; top:0; bottom:60px; border-top:0; border-left:1px solid var(--on-ink-2); }
@@ -414,8 +423,8 @@ main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
 }
 
 /* over mij */
-.about{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s5) calc(var(--pad) * 2); align-items:end; }
-.quote{ font:500 clamp(30px, 3.8vw, 50px)/1.15 var(--serif); letter-spacing:-.015em; text-wrap:balance; }
+.about{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s5) calc(var(--pad) * 2); align-items:start; }
+.quote{ font:500 clamp(32px, 4.2vw, 58px)/1.12 var(--serif); letter-spacing:-.015em; text-wrap:balance; }
 .quote em{ color:var(--accent-ink); }
 .about__txt{ border-top:var(--hair); padding-top:var(--s3); }
 .about__txt p + p{ margin-top:var(--s2); }
@@ -423,6 +432,7 @@ main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
 .about__txt p{ color:var(--ink-2); }
 .about__txt .who{ color:var(--ink); }
 .sig{ display:block; margin-top:var(--s3); font:italic 500 34px/1 var(--serif); color:var(--accent-ink); }
+@media (min-width:861px){ #over{ display:grid; align-content:center; } }
 @media (max-width:860px){ .about{ grid-template-columns:1fr; } }
 
 /* ── contact: het aanvraagblad ───────────────────────── */
@@ -456,7 +466,7 @@ input:focus, textarea:focus, select:focus{ outline:none; box-shadow:0 0 0 3px va
 .err{ display:none; color:var(--error); font-size:14px; font-weight:600; }
 .field.invalid input{ border-color:var(--error); box-shadow:0 0 0 1px var(--error); }
 .field.invalid .err{ display:block; }
-.hp-field{ position:absolute; left:-9999px; }
+.hp-field{ position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none; }
 fieldset{ border:0; }
 .legend{ margin-bottom:10px; }
 .chips{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -524,6 +534,9 @@ fieldset{ border:0; }
 .slip .chip input:checked + span::before{ background:var(--accent); box-shadow:inset 0 0 0 2px var(--paper-2); }
 .slip .chips.flash .chip input:checked + span{ animation:none; }
 .slip .chips.flash{ animation:flash 900ms var(--ease-out); }
+/* de vakken zijn de velden: geen eigen rand of ring van de bewegingslaag */
+html .slip .field :is(input, select, textarea), html .slip .field :is(input, select, textarea):is(:hover, :focus){ border:0 !important; box-shadow:none !important; outline:none; }
+.btn{ white-space:nowrap; }
 .slip__send{ padding:20px 24px 24px; border-top:0; }
 .slip .form-error{ padding:0 24px 20px; }
 @media (max-width:560px){
@@ -539,9 +552,9 @@ fieldset{ border:0; }
 .foot__in{ max-width:var(--sheet); margin:0 auto; padding:48px var(--pad); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s4); font-size:15px; }
 .foot .brand{ color:var(--paper); }
 .foot__legal{ margin-top:4px; }
-.foot__links{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
-.foot__links a{ text-decoration:none; border-bottom:1px solid var(--ink-line); }
-.foot__links a:hover{ color:var(--paper); border-color:var(--accent); }
+.foot__links{ display:flex; flex-direction:column; gap:0; align-items:flex-start; }
+.foot__links a{ display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.foot__links a:hover{ color:var(--paper); }
 .foot :focus-visible{ outline-color:var(--accent); }
 
 /* ── beweging: alleen het tekenen in de hero, één keer ── */
@@ -569,28 +582,29 @@ fieldset{ border:0; }
       <a class="brand" href="#top" aria-label="ByRobbe, naar boven"><svg viewBox="28 25 187 218" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M30.0 153.8L30.0 65.5L48.7 65.5L67.5 65.5L67.8 46.2L68.0 27.0L111.3 27.0C143.5 27.1 156.5 27.4 162.3 28.5C210.4 37.0 228.4 96.8 193.4 131.5L186.0 138.9L190.3 141.9C196.6 146.2 204.7 155.4 208.1 162.1C213.6 173.1 214.0 176.5 214.0 210.7L214.0 242.0L193.6 242.0L173.2 242.0L166.9 233.8C163.4 229.3 160.2 225.2 159.9 224.7C159.5 224.2 156.4 226.1 152.9 228.9C145.6 234.8 138.8 238.3 130.4 240.5L124.6 242.0L77.3 242.0L30.0 242.0L30.0 153.8ZM122.3 226.0C130.7 224.7 139.1 220.5 144.3 215.2L148.8 210.5L127.9 183.5C100.2 147.8 100.4 148.0 97.5 148.0L95.0 148.0L95.0 140.5L95.0 133.0L105.8 133.0C119.1 133.0 125.6 131.3 131.1 126.3C145.1 113.6 141.9 91.5 125.0 83.6L120.5 81.5L82.8 81.2L45.0 80.9L45.0 107.0L45.0 133.0L56.5 133.0L68.0 133.0L68.0 140.5L68.0 147.9L56.8 148.2L45.5 148.5L45.2 186.5C45.1 207.4 45.2 225.1 45.5 225.7C46.0 227.3 113.1 227.5 122.3 226.0ZM198.5 202.5L198.5 178.5L195.3 171.8C191.2 163.1 185.2 156.7 177.6 153.0C171.6 150.0 158.6 147.0 157.4 148.3C157.0 148.7 158.1 150.5 159.8 152.4C171.3 165.5 175.4 186.1 170.0 203.2L167.9 210.0L174.7 218.5L181.5 227.0L190.0 226.8L198.5 226.5L198.5 202.5ZM156.7 184.9C155.5 167.3 142.5 152.2 125.8 149.1C123.1 148.7 121.0 148.5 121.0 148.7C121.0 149.1 136.4 169.3 149.5 186.1C152.8 190.3 155.9 193.5 156.4 193.2C156.9 193.0 157.0 189.2 156.7 184.9ZM162.5 131.5C175.7 128.0 185.4 120.0 191.7 107.3L195.5 99.6L195.5 88.0L195.5 76.4L191.7 68.7C185.4 56.0 174.0 46.8 161.2 44.1C157.9 43.4 142.3 43.0 119.4 43.0L82.9 43.0L83.2 54.3L83.5 65.5L105.0 66.0L126.5 66.5L132.0 69.2C154.6 80.4 162.6 107.3 149.4 128.2C148.1 130.2 147.0 132.2 147.0 132.5C147.0 133.6 156.8 132.9 162.5 131.5Z"/><path fill="var(--accent)" fill-rule="evenodd" d="M68.6 202.4C67.4 199.4 68.0 95.7 69.1 94.3C69.8 93.5 72.4 93.0 76.1 93.0L81.9 93.0L82.4 94.8C82.7 95.7 82.9 116.8 82.9 141.7C82.9 166.6 83.1 187.4 83.5 188.0C83.9 188.6 90.2 189.0 100.1 189.0C116.0 189.0 120.0 189.7 120.0 192.5C120.0 193.2 120.4 194.0 120.8 194.2C122.3 194.8 126.9 202.3 126.4 203.2C126.1 203.7 113.1 204.0 97.5 204.0L69.2 203.9L68.6 202.4ZM155.8 102.8C154.6 89.3 146.2 76.5 134.6 70.4C131.5 68.8 129.0 67.1 129.0 66.7C129.0 65.8 156.0 65.9 157.5 66.8C158.5 67.5 159.0 67.6 161.0 67.9C163.3 68.2 170.1 76.0 171.6 80.1C174.0 86.8 172.9 100.0 169.9 100.0C169.3 100.0 169.1 100.4 169.4 100.9C170.2 102.1 162.5 107.9 159.2 108.6L156.3 109.2L155.8 102.8Z"/></svg>
 <b>ByRobbe</b></a>
       <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#krijg"     data-i18n="nav.gets">Wat je krijgt</a>
-        <a href="#werkwijze" data-i18n="nav.how">Hoe het werkt</a>
-        <a href="#over"      data-i18n="nav.about">Over mij</a>
+        <a class="m-link" href="#krijg"     data-i18n="nav.gets">Wat je krijgt</a>
+        <a class="m-link" href="#werkwijze" data-i18n="nav.how">Hoe het werkt</a>
+        <a class="m-link" href="#over"      data-i18n="nav.about">Over mij</a>
       </nav>
-      <button class="lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
-      <a class="btn btn--sm" href="#contact" data-i18n="nav.cta">Plan een gesprek</a>
+      <button class="btn btn--secondary btn--sm lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
+      <a class="btn btn--primary btn--sm" href="#contact" data-i18n="nav.cta">Plan een gesprek</a>
     </div>
   </div>
 </header>
 
 <main class="sheet">
 <!-- ══════════ HERO: HET BLAD ══════════ -->
-<section class="hero row" id="top">
+<section class="hero row" id="top" data-enter>
   <div class="refs" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
   <div class="hero__grid">
     <div class="hero__copy">
       <h1 data-i18n-html="hero.h1">Websites die klanten <span class="uline">binnenbrengen<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 6, 120 4, 180 9 S 270 14, 296 6"/></svg></span></h1>
       <p class="lede" data-i18n="hero.lede">Ik bouw heldere, snelle websites voor lokale zaken in Limburg. Geen jargon, geen abonnement waar je niet uit raakt, gewoon een site waar klanten je vinden, bellen en boeken.</p>
       <div class="hero__acts">
-        <a class="btn" href="#contact"><span data-i18n="hero.cta1">Plan een gesprek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="callink" href="tel:+32487294502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-i18n="hero.call">Of bel</span> 0487 29 45 02</span></a>
+        <a class="btn btn--primary" href="#contact"><span data-i18n="hero.cta1">Plan een gesprek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="callink m-link" href="tel:+32487294502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-i18n="hero.call">Of bel</span> 0487 29 45 02</span></a>
       </div>
+      <div class="signoff"><span class="lbl" data-i18n="tb.who">Ontwerp en bouw</span><b>Robbe Rooijakkers</b><p class="avail"><span data-i18n="hero.eyebrow">Beschikbaar voor nieuwe projecten</span></p></div>
     </div>
 
     <div class="plate">
@@ -603,8 +617,7 @@ fieldset{ border:0; }
           <svg viewBox="0 0 20 100" preserveAspectRatio="none"><line x1="10" y1="0" x2="10" y2="100"/><line x1="2" y1="0" x2="18" y2="0"/><line x1="2" y1="100" x2="18" y2="100"/></svg>
           <span data-i18n="hero.dimH">Van gesprek tot oplevering</span>
         </div>
-        <img src="assets/robbe-rooijakkers.jpg" width="720" height="900" alt="Portret van Robbe Rooijakkers in een bruin pak" fetchpriority="high" decoding="async">
-        <figcaption><span data-i18n="hero.photo">Robbe, die je site ook bouwt</span></figcaption>
+        <div class="plate__img" data-moment="picture-develops"><img src="assets/robbe-rooijakkers.jpg" width="720" height="900" alt="Portret van Robbe Rooijakkers in een bruin pak" fetchpriority="high" decoding="async"></div>
       </figure>
     </div>
   </div>
@@ -617,20 +630,6 @@ fieldset{ border:0; }
     <div class="tcell tspec"><span class="lbl" aria-hidden="true">1</span><b data-i18n="hero.m1b">Vaste prijs</b><p data-i18n="hero.m1">Je weet vooraf wat het kost. Geen uurtje-factuurtje.</p></div>
     <div class="tcell tspec"><span class="lbl" aria-hidden="true">2</span><b data-i18n="hero.m2b">Online in 2–4 weken</b><p data-i18n="hero.m2">Van eerste gesprek tot live.</p></div>
     <div class="tcell tspec"><span class="lbl" aria-hidden="true">3</span><b data-i18n="hero.m3b">Uitleg in mensentaal</b><p data-i18n="hero.m3">Je moet niets van techniek kennen. Daar ben ik voor.</p></div>
-    <div class="tcell tcell--me">
-      <div><span class="lbl" data-i18n="tb.who">Ontwerp en bouw</span><b>Robbe Rooijakkers</b></div>
-      <p class="avail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="hero.eyebrow">Beschikbaar voor nieuwe projecten</span></p>
-    </div>
-    <div class="tcell order">
-    <p class="order__q"><span class="ask" data-i18n="hero.ask">Wat mag het zijn?</span><small data-i18n="hero.askNote">Tik aan wat je zoekt, dan staat het al in je aanvraag.</small></p>
-    <div class="picks">
-      <button class="pick" type="button" data-need="Nieuwe website"><span data-i18n="f.n1">Nieuwe website</span></button>
-      <button class="pick" type="button" data-need="Bestaande site vernieuwen"><span data-i18n="f.n2">Bestaande site vernieuwen</span></button>
-      <button class="pick" type="button" data-need="Webshop"><span data-i18n="f.n3">Webshop</span></button>
-      <button class="pick" type="button" data-need="Online reserveren"><span data-i18n="f.n4">Online reserveren of afspraken</span></button>
-      <button class="pick" type="button" data-need="Weet ik nog niet"><span data-i18n="f.n8">Weet ik nog niet</span></button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -665,7 +664,7 @@ fieldset{ border:0; }
       <li class="phase"><span class="phase__n" aria-hidden="true">4</span><h3 data-i18n="s4.t">Online</h3><p data-i18n="s4.p">Ik zet alles live, koppel je domein, en toon je hoe je zelf dingen aanpast.</p><span class="tag" data-i18n="s4.l">Live</span></li>
     </ol>
     <div class="after">
-      <a class="btn" href="#contact" data-i18n="how.cta">Begin met stap 1</a>
+      <a class="btn btn--primary" href="#contact" data-i18n="how.cta">Begin met stap 1</a>
       <p data-i18n="how.note">Het eerste gesprek is gratis en je zit nergens aan vast.</p>
     </div>
   </div>
@@ -690,6 +689,16 @@ fieldset{ border:0; }
     <div class="intake__aside">
       <h2 class="h2" data-i18n-html="ct.h2">Vertel me over <span class="mk">je zaak.</span></h2>
       <p class="lede" data-i18n="ct.lede">Elke zaak is anders, dus ik hang er geen vaste prijslijst aan. Vul dit in en je krijgt binnen één werkdag een voorstel op maat, of gewoon een moment om even te bellen.</p>
+    <div class="order">
+      <p class="order__q"><span class="ask" data-i18n="hero.ask">Wat mag het zijn?</span><small data-i18n="hero.askNote">Tik aan wat je zoekt, dan staat het al in je aanvraag.</small></p>
+      <div class="picks">
+        <button class="pick" type="button" data-need="Nieuwe website"><span data-i18n="f.n1">Nieuwe website</span></button>
+        <button class="pick" type="button" data-need="Bestaande site vernieuwen"><span data-i18n="f.n2">Bestaande site vernieuwen</span></button>
+        <button class="pick" type="button" data-need="Webshop"><span data-i18n="f.n3">Webshop</span></button>
+        <button class="pick" type="button" data-need="Online reserveren"><span data-i18n="f.n4">Online reserveren of afspraken</span></button>
+        <button class="pick" type="button" data-need="Weet ik nog niet"><span data-i18n="f.n8">Weet ik nog niet</span></button>
+        </div>
+      </div>
       <div class="direct">
         <b data-i18n="ct.direct">Liever direct?</b>
         <a href="tel:+32487294502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+32 487 29 45 02</span></a>
@@ -741,7 +750,7 @@ fieldset{ border:0; }
         </div>
 
         <div class="slip__send">
-          <button class="btn btn--ink" type="submit"><span data-i18n="f.send">Verstuur je aanvraag</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--primary" type="submit"><span data-i18n="f.send">Verstuur je aanvraag</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="formnote"><span data-i18n="f.note">Je krijgt binnen één werkdag antwoord. Geen verkooppraatjes, geen nieuwsbrief.</span> <span data-i18n-html="f.privacy">Wat ik met je gegevens doe, lees je in de <a href="/privacy">privacyverklaring</a>.</span></p>
         </div>
         <p class="form-error" id="formErr" role="alert" data-i18n="f.fail">Het versturen lukte niet. Probeer het opnieuw, of mail rechtstreeks naar robbe.rooijakkers@gmail.com.</p>
@@ -764,9 +773,9 @@ fieldset{ border:0; }
       <p class="foot__legal">Hamont-Achel · <span data-i18n="foot.kbo">Ondernemingsnummer</span> BE 1046.223.687</p>
     </div>
     <div class="foot__links">
-      <a href="tel:+32487294502">+32 487 29 45 02</a>
-      <a href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
-      <a href="/privacy" data-i18n="foot.privacy">Privacyverklaring</a>
+      <a class="m-link" href="tel:+32487294502">+32 487 29 45 02</a>
+      <a class="m-link" href="mailto:robbe.rooijakkers@gmail.com">robbe.rooijakkers@gmail.com</a>
+      <a class="m-link" href="/privacy" data-i18n="foot.privacy">Privacyverklaring</a>
     </div>
   </div>
 </footer>
@@ -859,7 +868,7 @@ document.querySelectorAll(".pick").forEach(function(b){
     var box = chips.querySelector('input[value="' + b.dataset.need + '"]');
     if(box) box.checked = true;
     chips.classList.remove("flash"); void chips.offsetWidth; chips.classList.add("flash");
-    document.getElementById("contact").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    document.getElementById("slip").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     setTimeout(function(){ document.getElementById("f-naam").focus({ preventScroll:true }); }, 600);
   });
 });
@@ -916,3 +925,7 @@ form.addEventListener("submit", function(e){
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

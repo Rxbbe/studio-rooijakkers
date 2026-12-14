@@ -3,7 +3,7 @@ name: ByRobbe
 description: Websites voor lokale zaken in Limburg, getekend als een bouwplan door wie ze ook bouwt.
 colors:
   ink: "#1E1B18"
-  ink-2: "#5A5249"
+  ink-2: "#4A433B"
   ink-3: "#4A433B"
   ink-line: "#4A433B"
   paper: "#F7F4EF"
@@ -177,7 +177,7 @@ The brand comes from Robbe's own style guide and is binding: espresso, terracott
 - A title block (titelhoek) under the hero, four columns that line up with the A to D references.
 - Ruled, numbered rows for the specification (bestek) and labelled cells for the order sheet.
 - One espresso blueprint field with a faint 96px grid for the process.
-- One motion moment: the key-word underline and the portrait's dimension lines draw in once on load.
+- Motion from the taste-skill layer (assets/motion, assets/moments): the hero enters once on load (headline lines rise, the rest fades up), the portrait develops like a print (the dealt `picture-develops` moment, film look), the key-word underline and dimension lines draw in; buttons step and press, links draw their underline.
 
 ## Colors
 Robbe's four brand colours, used as paper, ink, tracing paper and red pencil.
@@ -189,7 +189,7 @@ Robbe's four brand colours, used as paper, ink, tracing paper and red pencil.
 ### Neutral
 - **Warm ivory** (#F7F4EF): the paper of the whole sheet, nav included, and the text colour on espresso. Fields being filled in and hovered picks lift to #FFFDF9.
 - **Soft warm stone** (#D2C9BD): tracing paper. Fills the designer cell and the "Wat mag het zijn?" cell of the title block, draws the soft construction lines (grid references, chip rules, contact rows), and is the secondary text on espresso.
-- **Secondary inks**: #5A5249 for secondary text and labels on ivory, #4A433B for secondary text on stone and for the grid lines of the blueprint field.
+- **Secondary inks**: #4A433B (7:1 or more) for secondary text and labels on ivory, #4A433B for secondary text on stone and for the grid lines of the blueprint field.
 - **Error** (#9A2A16): field error borders and messages only.
 
 ### Named Rules
@@ -207,7 +207,7 @@ Robbe's four brand colours, used as paper, ink, tracing paper and red pencil.
 - **Quote** (serif 500, clamp 30–50px, line-height 1.15): the about statement; its closing clause in italic #A94A26.
 - **Title large** (serif 600, clamp 24–32px, line-height 1.1): phase titles on the blueprint.
 - **Title** (serif 600, clamp 21–26px, line-height 1.2): specification items; also the 28px success heading.
-- **Voice** (serif italic 500, 19–34px): "Wat mag het zijn?" (24px), the order sheet title (28px), "Liever direct?" (22px), the portrait caption (19px), the signature (34px).
+- **Voice** (serif italic 500, 19–34px): "Wat mag het zijn?" (24px), the order sheet title (28px), "Liever direct?" (22px), the signature (34px).
 - **Body** (sans 400, 17px, line-height 1.6, measure 34em in ledes); secondary paragraphs 15–16px.
 - **Button** (sans 700, 16px; 14px on the small nav button).
 - **Label** (sans 600, 12px, +0.08em, uppercase, #5A5249): title-block field names, dimension text, the caption's small print, the order sheet note. Form field labels on the sheet use the same voice at 11px.
@@ -238,9 +238,9 @@ Square drawing geometry. Controls (buttons, picks, chips, the language toggle) h
 - **Buttons:** precise and inked. Primary: terracotta with espresso text and a 1px espresso border, 52px tall, trailing arrow; hover swaps to espresso with ivory text and nudges the arrow 3px right; active presses 1px; disabled is 60% opacity. Ink variant (submit): espresso with ivory text, hover to terracotta. On the blueprint, primary hovers to ivory.
 - **Call link:** semibold text with a phone icon on a 1px espresso underline; hover turns both to #A94A26.
 - **Grid references:** A–D in a 24px band across the hero, 1–5 as a 24px corner box on each section, stone rules, #5A5249 text (stone on the blueprint).
-- **Portrait plate:** Robbe's photo at 4:5 in a 1px espresso frame, a width dimension line above and a height dimension line to the left with uppercase labels, and an italic serif caption below.
+- **Portrait plate:** Robbe's photo at 4:5 in a 1px espresso frame, a width dimension line above and a height dimension line to the left with uppercase labels; no caption under the picture (taste-skill house rule). The designer sign-off (Ontwerp en bouw · Robbe Rooijakkers · Beschikbaar) sits at the foot of the hero copy column.
 - **Title block (signature):** a four-column ruled grid. The project cell is espresso with a stone field name and a serif value; three specification cells carry a field number knocked into the top rule, a sans bold fact and a short line; the designer cell (stone) holds Robbe's name in serif and an availability line with a check; the order cell (stone, three columns wide) asks "Wat mag het zijn?" beside the picks.
-- **Pick:** ivory button with a 1px espresso border and an outlined square; hover lifts to #FFFDF9 and fills the square terracotta. Clicking ticks the matching option on the order sheet, scrolls there and flashes a terracotta ring.
+- **Pick:** transparent button (the secondary button family, like the language toggle), in the stone "Wat mag het zijn?" block of the contact aside, with a 1px espresso border and an outlined square; hover lifts to #FFFDF9 and fills the square terracotta. Clicking ticks the matching option on the order sheet, scrolls there and flashes a terracotta ring.
 - **Specification (bestek):** an ordered list between espresso rules; each row is a terracotta tabular numeral (#A94A26), a serif title and a secondary sans line in three columns (numeral and title over text below 560px).
 - **Phases (blueprint):** 56px outlined circle numerals on a shared stone line, the first filled terracotta; serif title, stone text, and a terracotta outlined tag stating what the visitor receives.
 - **Order sheet (aanvraagblad):** an outlined panel with an espresso header (italic serif title, uppercase small print). Each field is a ruled cell with an 11px uppercase label and a borderless input; side-by-side fields are split by a hairline. Focus fills the cell #FFFDF9 with an inset terracotta ring; an error draws an inset red ring plus a message that names the fix. Needs are a two-column ruled checklist; a checked item turns semibold with a terracotta square. The ink button sends.
@@ -255,7 +255,7 @@ Square drawing geometry. Controls (buttons, picks, chips, the language toggle) h
 - **Do** keep terracotta for the red pencil: the key word, revision marks, numerals, the action; as text on ivory always #A94A26.
 - **Do** keep text on espresso in #F7F4EF or #D2C9BD.
 - **Do** keep real material only: Robbe's photo, his name in the title block, real contact details, labelled concepts once example work returns.
-- **Do** keep motion to the one drawing moment (the underline, then the dimension lines and their labels, once, ease-out `cubic-bezier(0.16, 1, 0.3, 1)`), plus 160ms state changes, and show everything at once under reduced motion.
+- **Do** keep motion to the hero entrance, the one dealt moment (the portrait develops) and the drawing of the underline and dimension lines, all once, plus the kit's hover and press layer (never set a `.btn` transform or transition in page CSS), and show everything at once under reduced motion.
 ### Don't:
 - **Don't** write "Rooijakkers Digital" anywhere.
 - **Don't** add colours outside the four brand colours and their listed shades.

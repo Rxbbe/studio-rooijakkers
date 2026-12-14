@@ -52,7 +52,10 @@ Albert Sans) staan zelf gehost in `assets/fonts/`.
 
 ## Beweging
 
-Eén moment, in de hero: het rode potlood trekt de streep onder "binnenbrengen"
-en de maatlijnen rond de foto tekenen zich uit. Verder beweegt er niets vanzelf. Met
-`prefers-reduced-motion` staat alles meteen op zijn plaats. Het oude
-Tweaks-paneel en de licht/donker-knop zijn weg.
+De bewegingslaag komt uit de taste-skill (`assets/motion`, `assets/moments`,
+MIT-licentie in `assets/motion/LICENSE-taste-skill`): de hero komt één keer
+binnen (de kop rijst regel per regel op, de rest volgt), je portret ontwikkelt
+als een afdruk, en het rode potlood trekt de streep onder "binnenbrengen" en de
+maatlijnen rond de foto. Knoppen stappen omhoog en zakken in bij een klik,
+links trekken hun onderlijn. Met `prefers-reduced-motion` staat alles meteen
+op zijn plaats.
