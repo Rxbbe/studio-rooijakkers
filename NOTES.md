@@ -27,8 +27,8 @@ gehost in `assets/fonts/`, dus er gaat geen verzoek naar Google Fonts.
      bijgesneden tot 4:5 en verkleind naar 720×900 (scherp op retina, ±85 KB).
      Geen kleurfilter erop.
    - ✅ **ondernemingsnummer** BE 1046.223.687 staat in de footer en in de privacyverklaring.
-   - ⬜ **adres** — wettelijk verplicht in de privacyverklaring (`privacy.html`, staat nu als
-     rood "[adres invullen]"). Eventueel ook in de footer.
+   - ✅ **adres** — op Robbes vraag staat enkel "Hamont-Achel" op de site (privacyverklaring en footer).
+     De wet (WER art. XII.6) vraagt strikt genomen het volledige adres.
 
 4. **Livegang** — favicon, `og:image`, privacyverklaring (`/privacy`), SEO-tags,
    JSON-LD, `robots.txt`, `sitemap.xml` en `site.webmanifest` staan erin.
