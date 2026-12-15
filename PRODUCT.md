@@ -21,7 +21,7 @@ Visitors mostly arrive on a phone, often from a referral or a Google search for 
 ## Capabilities and Constraints
 - Single static page (`index.html`, no build step, no dependencies), with assets in `assets/`.
 - Dutch by default, with a working Dutch/English switch (`data-i18n` attributes). Keep both languages working.
-- The contact form posts through Web3Forms to Robbe's email. The form is the conversion: it should stay central.
+- The contact form posts through FormSubmit to Robbe's email. The form is the conversion: it should stay central.
 - Shows example concepts for client types (bakery, plumber, physiotherapist, restaurant), clearly labelled as concepts.
 - Still open: company number (KBO) in the footer once registered, favicon, `og:image`, and a privacy statement for the form (GDPR).
 - Pricing: currently no prices on the site (a quote follows the conversation). Undecided whether that stays.

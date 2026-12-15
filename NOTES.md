@@ -15,9 +15,10 @@ Albert Sans) staan zelf gehost in `assets/fonts/`.
 
 ## Wat nog moet gebeuren (v1)
 
-1. **Formulier.** Het formulier verstuurt via Web3Forms naar het e-mailadres
-   dat bij de access key hoort. De key staat als verborgen veld in het
-   formulier in `index.html`; dat is zo bedoeld, hij mag publiek zijn.
+1. **Formulier.** Het formulier verstuurt via FormSubmit naar
+   `robbe.rooijakkers@gmail.com`. Bij de eerste echte inzending moet je de
+   activatiemail van FormSubmit bevestigen; daarna komen nieuwe aanvragen
+   rechtstreeks binnen.
 
 2. **Drie voorbeeldconcepten afwerken** — loodgieter, kinesist, restaurant.
    Elk krijgt een eigen palet en eigen prioriteit (loodgieter: grote belknop;
