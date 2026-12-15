@@ -10,7 +10,7 @@ related_targets: ["privacy.html","404.html"]
 Scope: the single-page site for ByRobbe (privacy.html and 404.html follow the same world). Mode: Persuade.
 Audience and job: local business owners in Limburg, mostly on a phone, deciding on trust; they should understand the offer and send the request form.
 Proof on hand: Robbe's real portrait, real contact details, the service list and the four-step process. No client work, reviews or logos.
-Constraints: static index.html, NL default with working NL/EN switch, FormSubmit form stays the conversion, no prices, brand colours and fonts from Robbe's style guide, his photo centred and uncovered, all texts kept, /privacy, SEO, KBO and Hamont-Achel in the footer.
+Constraints: static index.html, NL default with working NL/EN switch, Web3Forms form stays the conversion, no prices, brand colours and fonts from Robbe's style guide, his photo centred and uncovered, all texts kept, /privacy, SEO, KBO and Hamont-Achel in the footer.
 Pinned by Robbe (December 2026): "clean en tijdloos", replacing the Marktkraam look.
 Open decisions: direction card sent to Robbe (Bouwplan assigned, Maatwerk-atelier pick, the usual as canon); building the assigned one meanwhile.
 
