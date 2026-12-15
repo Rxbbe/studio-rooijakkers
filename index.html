@@ -711,11 +711,10 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
         <p class="t" data-i18n="ct.slip">Je aanvraag</p>
         <small data-i18n="ct.slipNote">Vrijblijvend · antwoord binnen 1 werkdag</small>
       </div>
-      <form id="intake" action="https://api.web3forms.com/submit" method="post" novalidate>
-        <input type="hidden" name="access_key" value="b1b44e56-bea5-46ea-a4d8-0aaea294f659">
-        <input type="hidden" name="subject" value="Nieuwe website-aanvraag">
-        <input type="hidden" name="from_name" value="ByRobbe website">
-        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+      <form id="intake" action="https://formsubmit.co/robbe.rooijakkers@gmail.com" method="post" novalidate>
+        <input type="hidden" name="_subject" value="Nieuwe website-aanvraag">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
         <div class="two">
           <div class="field"><label for="f-naam" data-i18n="f.name">Je naam</label><input id="f-naam" name="naam" type="text" required autocomplete="name"><span class="err" data-i18n="e.name">Vul je naam in.</span></div>
           <div class="field"><label for="f-zaak"><span data-i18n="f.biz">Naam van je zaak</span> <span class="opt" data-i18n="f.opt">(mag leeg)</span></label><input id="f-zaak" name="zaak" type="text" autocomplete="organization"></div>
@@ -879,7 +878,7 @@ function go(){ document.documentElement.classList.add("go"); }
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ requestAnimationFrame(go); setTimeout(go, 80); }); }
 setTimeout(go, 900); /* vangnet: nooit onzichtbaar blijven hangen */
 
-/* ── formulier: verstuurt via Web3Forms ──────────────── */
+/* ── formulier: verstuurt via FormSubmit ─────────────── */
 var form = document.getElementById("intake");
 function checkField(input){
   var f = input.closest(".field");
@@ -905,12 +904,11 @@ form.addEventListener("submit", function(e){
   var err = document.getElementById("formErr");
   err.classList.remove("on");
   submit.disabled = true;
-  /* Web3Forms: hetzelfde adres antwoordt met JSON als we JSON sturen. Het adres in action
-     blijft als terugval zonder JavaScript. De access key mag publiek staan. */
+  /* FormSubmit: de AJAX-variant van het adres antwoordt met JSON en staat verzoeken vanaf
+     deze site toe. Het gewone adres in action blijft als terugval zonder JavaScript. */
   var data = {};
   new FormData(form).forEach(function(v, k){ data[k] = data[k] ? data[k] + ", " + v : v; });
-  if(data.email) data.replyto = data.email;
-  fetch(form.action, {
+  fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
     method:"POST", body:JSON.stringify(data),
     headers:{ "Content-Type":"application/json", Accept:"application/json" }
   }).then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
