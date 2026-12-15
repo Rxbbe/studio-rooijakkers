@@ -1,28 +1,126 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T22:10:00Z",
+  "generatedAt": "2026-12-14T23:10:00Z",
   "title": "Design System: ByRobbe",
   "extensions": {
     "colorMeta": {
-      "espresso": {
+      "ink": {
         "role": "primary",
         "displayName": "Deep espresso charcoal",
         "canonical": "#1E1B18",
+        "cssVar": "--ink (also --on-ink text on espresso uses --paper)",
         "tonalRamp": [
           "#151310",
           "#1E1B18",
           "#3A342E",
+          "#4A433B",
           "#5A5249",
           "#8A8178",
-          "#B8AFA4",
-          "#E2DBD2",
-          "#F7F4EF"
+          "#C4B9AB",
+          "#EDE8E1"
         ]
       },
-      "terracotta": {
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary ink on ivory",
+        "canonical": "#5A5249",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#26221E",
+          "#3A342E",
+          "#4A433B",
+          "#5A5249",
+          "#7A7067",
+          "#9E958B",
+          "#C8C0B6",
+          "#EEEAE4"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Secondary ink on stone",
+        "canonical": "#4A433B",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#221E1A",
+          "#332E29",
+          "#4A433B",
+          "#5E564D",
+          "#7C7369",
+          "#A0978C",
+          "#C9C1B7",
+          "#EFEBE6"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Blueprint grid line",
+        "canonical": "#4A433B",
+        "cssVar": "--ink-line",
+        "tonalRamp": [
+          "#221E1A",
+          "#332E29",
+          "#4A433B",
+          "#5E564D",
+          "#7C7369",
+          "#A0978C",
+          "#C9C1B7",
+          "#EFEBE6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm ivory",
+        "canonical": "#F7F4EF",
+        "cssVar": "--paper / --on-ink",
+        "tonalRamp": [
+          "#2A2622",
+          "#4E4840",
+          "#7A7268",
+          "#A8A096",
+          "#CFC8BE",
+          "#E8E3DB",
+          "#F7F4EF",
+          "#FFFDF9"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Fresh paper",
+        "canonical": "#FFFDF9",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#2B2824",
+          "#504B44",
+          "#7D766D",
+          "#ABA49A",
+          "#D3CDC4",
+          "#EDE9E2",
+          "#F9F6F1",
+          "#FFFDF9"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Soft warm stone",
+        "canonical": "#D2C9BD",
+        "cssVar": "--stone / --on-ink-2",
+        "tonalRamp": [
+          "#2A2520",
+          "#4A433B",
+          "#6E665C",
+          "#958C80",
+          "#B8AFA3",
+          "#D2C9BD",
+          "#E6E0D7",
+          "#F5F2ED"
+        ]
+      },
+      "accent": {
         "role": "secondary",
-        "displayName": "Warm terracotta amber",
+        "displayName": "Warm terracotta amber (red pencil)",
         "canonical": "#D96B43",
+        "cssVar": "--accent",
         "tonalRamp": [
           "#3F1A0C",
           "#6E2D16",
@@ -34,123 +132,183 @@
           "#FCEEE8"
         ]
       },
-      "stone": {
-        "role": "neutral",
-        "displayName": "Soft warm stone",
-        "canonical": "#D2C9BD",
+      "accent-ink": {
+        "role": "secondary",
+        "displayName": "Terracotta as text on ivory",
+        "canonical": "#A94A26",
+        "cssVar": "--accent-ink",
         "tonalRamp": [
-          "#2E2A25",
-          "#4A433B",
-          "#6F675D",
-          "#998F83",
-          "#C4B9AB",
-          "#D2C9BD",
-          "#E6E0D8",
-          "#F5F2EE"
+          "#2E1208",
+          "#52200E",
+          "#7A3218",
+          "#A94A26",
+          "#C8693F",
+          "#DE9775",
+          "#EFC6B2",
+          "#FBEDE6"
         ]
       },
-      "ivory": {
-        "role": "neutral",
-        "displayName": "Warm ivory",
-        "canonical": "#F7F4EF",
+      "error": {
+        "role": "error",
+        "displayName": "Error red",
+        "canonical": "#9A2A16",
+        "cssVar": "--error",
         "tonalRamp": [
-          "#1E1B18",
-          "#3A342E",
-          "#5A5249",
-          "#8A8178",
-          "#D2C9BD",
-          "#EAE5DD",
-          "#F7F4EF",
-          "#FFFDF9"
+          "#2E0B05",
+          "#561A0D",
+          "#7A2312",
+          "#9A2A16",
+          "#BF4A33",
+          "#D9806D",
+          "#EDBAAE",
+          "#FAE9E5"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero headline only."
+        "purpose": "Hero headline only; scales with its container (cqi). Key word italic 500 in accent-ink with a drawn terracotta underline."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings."
+        "purpose": "Section headings (.h2); second sentence in italic accent-ink (.mk)."
       },
-      "voice": {
-        "displayName": "Voice",
-        "purpose": "Robbe's own words, serif italic."
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "About statement."
+      },
+      "title-large": {
+        "displayName": "Title large",
+        "purpose": "Phase titles on the blueprint."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card and ticket titles."
+        "purpose": "Specification item titles."
+      },
+      "voice": {
+        "displayName": "Voice (italic)",
+        "purpose": "Robbe's spoken lines: the ask, order sheet title, Liever direct?, caption, signature. Always italic; 19-34px by context."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text."
+        "purpose": "Running text; ledes 17-19px at 34em."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels; 14px on the small nav button."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Ticket tags and slip small print."
+        "purpose": "Uppercase field names in the title block, dimension lines, caption small print; 11px for order sheet field labels. Never above section headings."
+      },
+      "ref": {
+        "displayName": "Reference",
+        "purpose": "A-D column and 1-5 row grid references."
       }
     },
+    "borders": [
+      {
+        "name": "hair",
+        "value": "1px solid #1E1B18",
+        "purpose": "All structural linework: sheet frame, row rules, cells, controls."
+      },
+      {
+        "name": "hair-soft",
+        "value": "1px solid #D2C9BD",
+        "purpose": "Construction lines: grid references, checklist rules, contact rows."
+      }
+    ],
     "shadows": [
       {
-        "name": "card",
-        "value": "0 1px 1px rgba(0,0,0,.15), 0 14px 24px -14px rgba(0,0,0,.55)",
-        "purpose": "Price cards."
+        "name": "focus-ring",
+        "value": "0 0 0 3px #D96B43",
+        "purpose": "Standalone input focus. Not elevation."
       },
       {
-        "name": "photo",
-        "value": "0 2px 3px rgba(0,0,0,.2), 0 24px 40px -18px rgba(0,0,0,.6)",
-        "purpose": "Polaroid portrait."
+        "name": "cell-focus",
+        "value": "inset 0 0 0 2px #D96B43",
+        "purpose": "Focused order-sheet cell."
       },
       {
-        "name": "button",
-        "value": "0 2px 0 rgba(0,0,0,.25), 0 10px 22px -12px rgba(0,0,0,.55)",
-        "purpose": "Buttons at rest."
+        "name": "cell-error",
+        "value": "inset 0 0 0 2px #9A2A16",
+        "purpose": "Invalid order-sheet cell."
       },
       {
-        "name": "slip",
-        "value": "0 1px 2px rgba(0,0,0,.18), 0 30px 50px -30px rgba(0,0,0,.55)",
-        "purpose": "Order slip."
+        "name": "pick-flash",
+        "value": "0 0 0 6px rgba(217,107,67,.45) -> 0 0 0 0 rgba(217,107,67,0)",
+        "purpose": "Ring on the needs checklist after a hero pick."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
-        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Hover and entrances."
-      },
-      {
-        "name": "card-drop",
-        "value": "760ms cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Hero price card dropping onto its spike."
-      },
-      {
-        "name": "marker-draw",
-        "value": "700ms cubic-bezier(.6,.05,.3,1)",
-        "purpose": "Hero underline drawing."
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition."
       },
       {
         "name": "fast",
         "value": "160ms",
-        "purpose": "Hover and press feedback."
+        "purpose": "Hover and state colour changes."
+      },
+      {
+        "name": "underline-draw",
+        "value": "stroke-dashoffset 900ms ease-out 250ms",
+        "purpose": "Hero key-word underline draws in once after fonts load."
+      },
+      {
+        "name": "dimension-draw",
+        "value": "transform scale 1100ms ease-out 450ms; labels opacity 500ms ease-out 1100ms",
+        "purpose": "Portrait dimension lines extend, then their labels appear, once."
+      },
+      {
+        "name": "pick-flash",
+        "value": "flash 900ms ease-out",
+        "purpose": "Confirms a hero pick landed on the order sheet."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "All drawn states shown immediately; smooth scroll off."
       }
     ],
     "breakpoints": [
       {
-        "name": "lg",
+        "name": "sheet-inset",
+        "value": "1320px"
+      },
+      {
+        "name": "title-block-3col",
         "value": "1020px"
       },
       {
-        "name": "md",
+        "name": "single-column",
         "value": "860px"
       },
       {
-        "name": "sm",
+        "name": "title-block-1col",
         "value": "640px"
       },
       {
-        "name": "xs",
-        "value": "380px"
+        "name": "form-1col",
+        "value": "560px"
+      },
+      {
+        "name": "compact-nav",
+        "value": "420px"
+      }
+    ],
+    "grid": [
+      {
+        "name": "blueprint-grid",
+        "value": "96px squares, 1px #4A433B, 50% opacity, faded top and bottom",
+        "purpose": "Process field background."
+      },
+      {
+        "name": "reference-band",
+        "value": "24px",
+        "purpose": "Height of A-D band and 1-5 corner boxes."
       }
     ]
   },
@@ -159,83 +317,129 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Terracotta call to action.",
-      "html": "<a class=\"ds-btn\" href=\"#\">Plan een gesprek</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid #1E1B18;border-radius:3px;background:#D96B43;color:#1E1B18;font:700 17px/1 'Albert Sans',sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 22px -12px rgba(0,0,0,.55);transition:transform 160ms cubic-bezier(.23,1,.32,1)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #1E1B18;outline-offset:3px}"
+      "description": "Terracotta action with espresso border and arrow; hover inks it espresso.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Plan een gesprek<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;background:#D96B43;color:#1E1B18;border:1px solid #1E1B18;border-radius:2px;font:700 16px/1 'Albert Sans','Helvetica Neue',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{width:18px;height:18px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:hover{background:#1E1B18;color:#F7F4EF;} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px solid #D96B43;outline-offset:3px;}"
     },
     {
-      "name": "Dark Button",
+      "name": "Ink Button",
       "kind": "button",
-      "refersTo": "button-dark",
-      "description": "Form submit.",
-      "html": "<button class=\"ds-btn-dark\">Verstuur je aanvraag</button>",
-      "css": ".ds-btn-dark{min-height:52px;padding:0 26px;border:2px solid #1E1B18;border-radius:3px;background:#1E1B18;color:#F7F4EF;font:700 17px/1 'Albert Sans',sans-serif;cursor:pointer}.ds-btn-dark:hover{background:#000}.ds-btn-dark:focus-visible{outline:3px solid #1E1B18;outline-offset:3px}.ds-btn-dark:disabled{opacity:.6}"
+      "refersTo": "button-ink",
+      "description": "Espresso submit button on the order sheet; hover turns terracotta.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\">Verstuur je aanvraag</button>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;background:#1E1B18;color:#F7F4EF;border:1px solid #1E1B18;border-radius:2px;font:700 16px/1 'Albert Sans','Helvetica Neue',Arial,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-ink:hover{background:#D96B43;color:#1E1B18;} .ds-btn-ink:active{transform:translateY(1px);} .ds-btn-ink:focus-visible{outline:2px solid #D96B43;outline-offset:3px;} .ds-btn-ink[disabled]{opacity:.6;cursor:progress;}"
     },
     {
-      "name": "Price Card",
-      "kind": "card",
-      "refersTo": "price-card",
-      "description": "One promise on card stock.",
-      "html": "<article class=\"ds-card\"><h3>Perfect op gsm</h3><p>Daar begin ik mee, niet achteraf.</p></article>",
-      "css": ".ds-card{background:#D96B43;color:#1E1B18;padding:22px;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 1px 1px rgba(0,0,0,.15),0 14px 24px -14px rgba(0,0,0,.55);max-width:320px}.ds-card h3{margin:0;font:600 26px/1.1 'Source Serif 4',serif}.ds-card p{margin:8px 0 0;font:15.5px/1.5 'Albert Sans',sans-serif}"
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "lang-toggle",
+      "description": "Sticky ivory bar with mark, text links, outlined language toggle and small primary button.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 24 28\" aria-hidden=\"true\"><path d=\"M2 26V8h6V2h7a8 8 0 0 1 3 15.4A8 8 0 0 1 14 26z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M8 8v10h6\" fill=\"none\" stroke=\"#D96B43\" stroke-width=\"2\"/></svg><b>ByRobbe</b></a><nav class=\"ds-links\"><a href=\"#\">Wat je krijgt</a><a href=\"#\">Hoe het werkt</a></nav><button class=\"ds-lang\" type=\"button\">EN</button><a class=\"ds-nav-btn\" href=\"#\">Plan een gesprek</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;height:72px;padding:0 32px;background:#F7F4EF;color:#1E1B18;border-bottom:1px solid #1E1B18;font:400 17px/1.6 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-brand{display:inline-flex;align-items:center;gap:10px;color:#1E1B18;text-decoration:none;} .ds-brand svg{width:26px;height:30px;} .ds-brand b{font:700 21px/1 'Albert Sans',sans-serif;letter-spacing:-.01em;} .ds-links{display:flex;gap:32px;margin-left:auto;} .ds-links a{font-size:15px;font-weight:500;color:inherit;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;} .ds-links a:hover{border-bottom-color:#1E1B18;} .ds-lang{background:none;border:1px solid #1E1B18;border-radius:2px;width:44px;height:40px;font:700 13px/1 'Albert Sans',sans-serif;letter-spacing:.06em;color:#1E1B18;cursor:pointer;} .ds-lang:hover{background:#1E1B18;color:#F7F4EF;} .ds-nav-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:#D96B43;color:#1E1B18;border:1px solid #1E1B18;border-radius:2px;font:700 14px/1 'Albert Sans',sans-serif;text-decoration:none;} .ds-nav-btn:hover{background:#1E1B18;color:#F7F4EF;} .ds-nav a:focus-visible,.ds-nav button:focus-visible{outline:2px solid #D96B43;outline-offset:3px;}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-cell",
+      "description": "Signature four-column titelhoek: espresso project cell, numbered spec cells with labels knocked into the top rule, stone designer cell.",
+      "html": "<div class=\"ds-tblock\"><div class=\"ds-tcell ds-tcell--title\"><span class=\"ds-lbl\">Opdracht</span><strong>Website voor je zaak</strong></div><div class=\"ds-tcell\"><span class=\"ds-lbl ds-lbl--k\">1</span><b>Vaste prijs</b><p>Je weet vooraf wat het kost.</p></div><div class=\"ds-tcell\"><span class=\"ds-lbl ds-lbl--k\">2</span><b>Online in 2–4 weken</b><p>Van eerste gesprek tot live.</p></div><div class=\"ds-tcell ds-tcell--me\"><span class=\"ds-lbl\">Ontwerp en bouw</span><b>Robbe Rooijakkers</b></div></div>",
+      "css": ".ds-tblock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #1E1B18;background:#F7F4EF;color:#1E1B18;font:400 17px/1.6 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-tcell{position:relative;padding:22px 20px 20px;border-left:1px solid #1E1B18;min-width:0;} .ds-tcell:first-child{border-left:0;} .ds-lbl{font:600 11px/16px 'Albert Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5A5249;} .ds-lbl--k{position:absolute;top:-8px;left:14px;padding:0 6px;background:#F7F4EF;} .ds-tcell b{display:block;font:600 17px/1.3 'Albert Sans',sans-serif;} .ds-tcell p{margin:4px 0 0;font-size:15px;line-height:1.45;color:#5A5249;} .ds-tcell--title{background:#1E1B18;color:#F7F4EF;} .ds-tcell--title .ds-lbl{display:block;color:#D2C9BD;} .ds-tcell--title strong{display:block;margin-top:6px;font:600 26px/1.1 'Source Serif 4',Georgia,serif;} .ds-tcell--me{background:#D2C9BD;} .ds-tcell--me .ds-lbl{display:block;color:#4A433B;} .ds-tcell--me b{font-family:'Source Serif 4',Georgia,serif;font-size:20px;}"
     },
     {
       "name": "Pick",
       "kind": "chip",
       "refersTo": "pick",
-      "description": "Hero chip that pre-ticks the order slip.",
-      "html": "<button class=\"ds-pick\">Webshop</button>",
-      "css": ".ds-pick{min-height:46px;padding:0 18px;border:0;border-radius:3px;background:#F7F4EF;color:#1E1B18;font:600 15.5px/1 'Albert Sans',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.22);cursor:pointer}.ds-pick:hover{background:#D2C9BD;transform:translateY(-2px) rotate(-1deg)}.ds-pick:focus-visible{outline:3px solid #D96B43;outline-offset:3px}"
+      "description": "Hero 'Wat mag het zijn?' option; ticks the matching need on the order sheet.",
+      "html": "<button class=\"ds-pick\" type=\"button\">Nieuwe website</button>",
+      "css": ".ds-pick{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;text-align:left;background:#F7F4EF;color:#1E1B18;border:1px solid #1E1B18;border-radius:2px;cursor:pointer;font:500 15px/1.2 'Albert Sans','Helvetica Neue',Arial,sans-serif;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-pick::before{content:'';width:12px;height:12px;border:1px solid #1E1B18;flex:none;} .ds-pick:hover{background:#FFFDF9;} .ds-pick:hover::before{background:#D96B43;} .ds-pick:active{transform:translateY(1px);} .ds-pick:focus-visible{outline:2px solid #D96B43;outline-offset:3px;}"
     },
     {
-      "name": "Input",
+      "name": "Specification Row",
+      "kind": "custom",
+      "refersTo": "spec-row",
+      "description": "Ruled, numbered bestek item: terracotta tabular numeral, serif title, secondary text.",
+      "html": "<ol class=\"ds-spec\"><li><h3>Perfect op gsm</h3><p>Daar begin ik mee, niet achteraf.</p></li><li><h3>Vindbaar in Google</h3><p>Lokale SEO en je Google Bedrijfsprofiel.</p></li></ol>",
+      "css": ".ds-spec{margin:0;padding:0;list-style:none;border-top:1px solid #1E1B18;counter-reset:art;color:#1E1B18;font:400 17px/1.6 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-spec li{counter-increment:art;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.4fr);gap:16px 24px;padding:22px 0 24px;border-bottom:1px solid #1E1B18;} .ds-spec li::before{content:counter(art);font:600 15px/1.9 'Albert Sans',sans-serif;color:#A94A26;font-variant-numeric:tabular-nums;} .ds-spec h3{margin:0;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;} .ds-spec p{margin:0;color:#5A5249;font-size:16px;}"
+    },
+    {
+      "name": "Phase (Blueprint)",
+      "kind": "custom",
+      "refersTo": "phase-numeral",
+      "description": "Process step on the espresso blueprint field: circle numeral on a shared line, title, text, terracotta tag.",
+      "html": "<div class=\"ds-bp\"><div class=\"ds-phase\"><span class=\"ds-n ds-n--first\">1</span><h3>Gesprek</h3><p>Twintig minuten. Ik luister, jij beslist nog niets.</p><span class=\"ds-tag\">Gratis</span></div><div class=\"ds-phase\"><span class=\"ds-n\">2</span><h3>Voorstel</h3><p>Eén heldere prijs en een datum.</p><span class=\"ds-tag\">Vaste prijs</span></div></div>",
+      "css": ".ds-bp{position:relative;display:grid;grid-template-columns:repeat(2,1fr);padding:40px;background:#1E1B18;color:#F7F4EF;font:400 17px/1.6 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-bp::before{content:'';position:absolute;left:40px;right:40px;top:68px;border-top:1px solid #D2C9BD;} .ds-phase{position:relative;padding-right:32px;} .ds-n{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid #F7F4EF;background:#1E1B18;font:600 24px/1 'Source Serif 4',Georgia,serif;} .ds-n--first{background:#D96B43;color:#1E1B18;border-color:#D96B43;} .ds-phase h3{margin:24px 0 0;font:600 28px/1.1 'Source Serif 4',Georgia,serif;} .ds-phase p{margin:10px 0 0;color:#D2C9BD;font-size:16px;} .ds-tag{display:inline-block;margin-top:14px;padding:3px 10px;border:1px solid #D96B43;color:#D96B43;font:600 13px/1.4 'Albert Sans',sans-serif;}"
+    },
+    {
+      "name": "Order Sheet Field",
       "kind": "input",
-      "refersTo": "input",
-      "description": "Field on the stone slip.",
-      "html": "<input class=\"ds-input\" placeholder=\"Je naam\">",
-      "css": ".ds-input{min-height:50px;padding:12px 14px;background:#FFFDF9;border:2px solid #1E1B18;border-radius:3px;font:500 16.5px/1.4 'Albert Sans',sans-serif;color:#1E1B18}.ds-input:focus-visible{outline:none;box-shadow:0 0 0 4px #D96B43,0 0 0 6px #1E1B18}"
+      "refersTo": "slip-field",
+      "description": "Ruled cell on the aanvraagblad: uppercase label, borderless input; focus fills paper-2 with an inset terracotta ring; error ring in red.",
+      "html": "<div class=\"ds-slip\"><div class=\"ds-slip-head\"><span class=\"ds-t\">Je aanvraag</span><small>Antwoord binnen 1 werkdag</small></div><div class=\"ds-field\"><label for=\"ds-n\">Je naam</label><input id=\"ds-n\" type=\"text\"></div><div class=\"ds-field ds-invalid\"><label for=\"ds-m\">E-mail</label><input id=\"ds-m\" type=\"email\"><span class=\"ds-err\">Vul een e-mailadres in, zoals naam@zaak.be.</span></div></div>",
+      "css": ".ds-slip{border:1px solid #1E1B18;background:#F7F4EF;color:#1E1B18;font:400 17px/1.6 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:18px 24px;background:#1E1B18;color:#F7F4EF;} .ds-t{font:italic 500 28px/1.1 'Source Serif 4',Georgia,serif;} .ds-slip-head small{font:600 12px/1.4 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#D2C9BD;} .ds-field{display:grid;gap:4px;padding:14px 24px 16px;border-bottom:1px solid #1E1B18;} .ds-field label{font:600 11px/1.4 'Albert Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5A5249;} .ds-field input{width:100%;min-height:40px;padding:6px 0;border:0;border-radius:0;background:transparent;font:400 17px/1.4 'Albert Sans',sans-serif;color:#1E1B18;caret-color:#D96B43;outline:none;} .ds-field:focus-within{background:#FFFDF9;box-shadow:inset 0 0 0 2px #D96B43;} .ds-invalid{box-shadow:inset 0 0 0 2px #9A2A16;} .ds-err{color:#9A2A16;font-size:14px;font-weight:600;}"
     },
     {
-      "name": "Ticket",
-      "kind": "card",
-      "refersTo": "ticket",
-      "description": "Numbered step as a queue ticket.",
-      "html": "<div class=\"ds-ticket\"><span>1</span><h3>Gesprek</h3></div>",
-      "css": ".ds-ticket{background:#F7F4EF;color:#1E1B18;padding:22px;max-width:260px}.ds-ticket span{font:600 64px/.8 'Source Serif 4',serif;color:#A94A26}.ds-ticket h3{margin:16px 0 0;font:600 25px/1.1 'Source Serif 4',serif}"
+      "name": "Needs Checklist",
+      "kind": "chip",
+      "refersTo": "slip-field",
+      "description": "Two-column ruled checklist on the order sheet; checked items turn semibold with a terracotta square.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"checkbox\" checked><span>Nieuwe website</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Webshop</span></label></div>",
+      "css": ".ds-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #D2C9BD;background:#F7F4EF;color:#1E1B18;font:400 15px/1.4 'Albert Sans','Helvetica Neue',Arial,sans-serif;} .ds-chip{position:relative;display:flex;} .ds-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;} .ds-chip span{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px 8px 0;border-bottom:1px solid #D2C9BD;cursor:pointer;} .ds-chip:nth-child(even) span{padding-left:12px;border-left:1px solid #D2C9BD;} .ds-chip span::before{content:'';width:14px;height:14px;border:1px solid #1E1B18;flex:none;background:#FFFDF9;} .ds-chip:hover span{color:#A94A26;} .ds-chip input:checked + span{font-weight:600;} .ds-chip input:checked + span::before{background:#D96B43;box-shadow:inset 0 0 0 2px #FFFDF9;} .ds-chip input:focus-visible + span{outline:2px solid #1E1B18;outline-offset:2px;}"
+    },
+    {
+      "name": "Portrait Plate",
+      "kind": "custom",
+      "refersTo": "title-cell",
+      "description": "Framed 4:5 photo with width and height dimension lines and an italic caption.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-dim ds-dim--w\"><svg viewBox=\"0 0 100 20\" preserveAspectRatio=\"none\"><line x1=\"0\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"0\" y1=\"2\" x2=\"0\" y2=\"18\"/><line x1=\"100\" y1=\"2\" x2=\"100\" y2=\"18\"/></svg><span>Eén aanspreekpunt</span></div><div class=\"ds-photo\"></div><figcaption>Robbe, die je site ook bouwt</figcaption></figure>",
+      "css": ".ds-plate{position:relative;max-width:320px;margin:34px 0 0;color:#1E1B18;background:#F7F4EF;} .ds-photo{aspect-ratio:4/5;border:1px solid #1E1B18;background:#D2C9BD;} .ds-dim{position:absolute;left:0;right:0;top:-34px;height:20px;} .ds-dim svg{width:100%;height:100%;overflow:visible;display:block;} .ds-dim line{stroke:#1E1B18;stroke-width:1;vector-effect:non-scaling-stroke;} .ds-dim span{position:absolute;left:50%;top:4px;transform:translateX(-50%);font:600 12px/1 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#F7F4EF;padding:0 8px;white-space:nowrap;} .ds-plate figcaption{margin-top:12px;font:italic 500 19px/1.3 'Source Serif 4',Georgia,serif;}"
     }
   ],
   "narrative": {
-    "northStar": "De marktkraam",
-    "overview": "The site is Robbe's stall at the Limburg weekly market, dressed in the ByRobbe brand. You buy from the person who made it, face to face: the striped awning overhead, the cards he wrote himself, the order you place at the counter. A real face, plain promises and one clear way to order are what a one-person studio needs to be trusted, and the stall says them all.\n\nThe brand comes from Robbe's own style guide and is binding: espresso, terracotta, stone and ivory, an editorial serif with a geometric sans, and his B/R mark. Espresso owns whole regions (hero, steps, footer) as the shade under the awning; ivory carries the reading sections between them; terracotta is the awning stripe and the action. The page rejects the agency template: no laptop mockups, no gradient heroes, no equal row of icon cards, no stock people.",
+    "northStar": "Het bouwplan",
+    "overview": "The site is one drawing sheet for the visitor's future website, drawn and annotated by the person who will also build it. Ivory paper sits inside a thin espresso frame; the edges carry grid references (A to D across the top of the hero, 1 to 5 down the left edge, one per section); the facts live in a title block and a numbered specification, the process is drawn as a blueprint, and the request form is the order sheet you sign. Trust comes from the drawing itself: precise, ruled, signed with a real name and a real face.\n\nThe brand comes from Robbe's own style guide and is binding: espresso, terracotta, stone and ivory, an editorial serif with a geometric sans, and his B/R mark. Espresso is the ink of every line and the one blueprint field; ivory is the paper; stone is tracing paper, filled title-block cells and construction lines; terracotta is the red pencil, reserved for the key word, revision marks and the action. The sheet rejects the agency landing page (laptop mockups, gradient heroes, an equal row of icon cards, stock people) and the costume of any other trade: nothing is tilted, taped or shadowed.",
     "keyCharacteristics": [
-      "Espresso fields under a terracotta and ivory striped valance with a scalloped edge.",
-      "Cards in ivory, stone, terracotta and espresso stock, slightly tilted, taped or on a spike.",
-      "Serif for headings, italic serif for Robbe's own voice, geometric sans for every fact.",
-      "The stone order slip is the conversion and the page's close.",
-      "One authored motion moment in the hero; everything else stands still."
+      "One framed sheet, 1280px wide, with espresso hairlines dividing every row and grid references on its edges.",
+      "Two inks on the linework: espresso hairlines, terracotta pencil; stone only for soft construction lines.",
+      "A title block (titelhoek) under the hero, four columns that line up with the A to D references.",
+      "Ruled, numbered rows for the specification (bestek) and labelled cells for the order sheet.",
+      "One espresso blueprint field with a faint 96px grid for the process.",
+      "One motion moment: the key-word underline and the portrait's dimension lines draw in once on load."
     ],
     "rules": [
       {
-        "name": "The Shade Rule",
-        "body": "Espresso is a field, not an accent: it fills whole sections edge to edge.",
+        "name": "The Red Pencil Rule",
+        "body": "Terracotta marks what the drawer wants you to notice or do: the key word, a revision, the action. It never fills a section and never draws structure.",
         "section": "colors"
       },
       {
-        "name": "The One Accent Rule",
-        "body": "Terracotta is the only colour that calls for action; text in terracotta on ivory is always the darker #A94A26.",
+        "name": "The Two Ink Rule",
+        "body": "Linework is espresso (1px hairlines) or, for soft construction lines, stone; on the blueprint field it turns to ivory, stone and #4A433B. No other colour draws a line.",
         "section": "colors"
+      },
+      {
+        "name": "The One Blueprint Rule",
+        "body": "Espresso fills exactly one content field (the process) plus the footer; everything else is ivory paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing lifts off the paper. If an element needs separation, give it a hairline or a stone fill, never a shadow.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** brand the site as ByRobbe only, with Robbe's mark.",
-      "**Do** let espresso fill whole sections and keep text on it in #F7F4EF or #D2C9BD.",
-      "**Do** keep real material only: Robbe's photo, real contact details, labelled concepts once example work returns.",
-      "**Do** keep motion to the hero moment (underline drawing, card dropping onto its spike) with ease-out curves, no bounce, and respect reduced motion."
+      "**Do** brand the site as ByRobbe only, with Robbe's B/R mark beside the wordmark.",
+      "**Do** draw structure with 1px espresso hairlines and keep every element on the sheet's columns; soft construction lines are stone.",
+      "**Do** keep terracotta for the red pencil: the key word, revision marks, numerals, the action; as text on ivory always #A94A26.",
+      "**Do** keep text on espresso in #F7F4EF or #D2C9BD.",
+      "**Do** keep real material only: Robbe's photo, his name in the title block, real contact details, labelled concepts once example work returns.",
+      "**Do** keep motion to the one drawing moment (the underline, then the dimension lines and their labels, once, ease-out `cubic-bezier(0.16, 1, 0.3, 1)`), plus 160ms state changes, and show everything at once under reduced motion."
     ],
     "donts": [
       "**Don't** write \"Rooijakkers Digital\" anywhere.",
       "**Don't** add colours outside the four brand colours and their listed shades.",
-      "**Don't** add eyebrows or kicker labels above headings.",
+      "**Don't** add eyebrows or kicker labels above section headings; uppercase labels belong only to title-block fields, dimension lines and form fields.",
+      "**Don't** add drop shadows, tilts, tape or rounded cards; the sheet is flat and square.",
       "**Don't** add stock photos, invented reviews, client logos or numbers that are not true."
     ]
   }

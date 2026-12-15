@@ -24,3 +24,6 @@ desktop.ini
 # Logs en tijdelijke bestanden
 *.log
 node_modules/
+
+# taste-skill: controles en screenshots
+.taste-skill/
