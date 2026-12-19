@@ -422,6 +422,60 @@ main.sheet > .bp::after{ color:var(--on-ink-2); border-color:var(--ink-line); }
   .phase h3{ margin-top:10px; }
 }
 
+/* prijzen: de offerte */
+.price__head{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s3) calc(var(--pad) * 2); align-items:end; }
+.price__head p{ color:var(--ink-2); max-width:30em; }
+.plans{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:clamp(40px, 5vw, 64px); border:var(--hair); }
+.plan{ display:flex; flex-direction:column; min-width:0; }
+.plan + .plan{ border-left:var(--hair); }
+.plan__head{ position:relative; padding:22px 24px 24px; border-bottom:var(--hair); background:var(--stone); }
+.plan__head .lbl{ display:block; color:var(--ink-3); }
+.plan__head h3{ margin-top:6px; font:600 clamp(30px, 3vw, 40px)/1.05 var(--serif); letter-spacing:-.02em; }
+.plan__head p{ margin-top:8px; font-size:16px; line-height:1.45; max-width:26em; }
+.plan__head .tag{ position:absolute; top:20px; right:24px; margin:0; background:var(--accent); color:var(--ink); border-color:var(--accent); }
+.plan--main .plan__head{ background:var(--ink); color:var(--paper); }
+.plan--main .plan__head .lbl{ color:var(--on-ink-2); }
+.plan--main .plan__head p{ color:var(--on-ink-2); }
+.plan__price{ padding:24px; border-bottom:var(--hair); }
+.plan__price .amt{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; color:var(--ink-2); font-size:16px; }
+.plan__price .amt b{ font:600 clamp(44px, 4.6vw, 60px)/1 var(--serif); letter-spacing:-.025em; color:var(--ink); font-variant-numeric:lining-nums; }
+.plan__price .yr{ margin-top:10px; font-size:17px; color:var(--ink-2); }
+.plan__price .yr b{ font:600 22px/1 var(--serif); color:var(--accent-ink); }
+.plan__price small{ display:block; margin-top:8px; font:600 12px/1.5 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); }
+.plan__list{ padding:8px 24px; flex:1; }
+.plan__list li{ display:flex; gap:12px; padding:10px 0; border-bottom:var(--hair-soft); font-size:16px; }
+.plan__list li:last-child{ border-bottom:0; }
+.plan__list li::before{ content:""; flex:none; width:12px; height:12px; margin-top:.4em; border:var(--hair); background:var(--accent); box-shadow:inset 0 0 0 2px var(--paper); }
+.plan__list li.plus{ font:italic 500 19px/1.3 var(--serif); }
+.plan__list li.plus::before{ display:none; }
+.plan__year{ margin:0 24px; padding:16px 0 20px; border-top:var(--hair); }
+.plan__year .lbl{ display:block; }
+.plan__year p{ margin-top:6px; font-size:15px; line-height:1.5; color:var(--ink-2); }
+.plan__go{ padding:0 24px 24px; }
+.btn--ink{ background:var(--ink); color:var(--paper); transition:background-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out); }
+.btn--ink:hover{ background:var(--accent); color:var(--ink); }
+.extras{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--s3) calc(var(--pad) * 2); margin-top:clamp(48px, 6vw, 72px); align-items:start; }
+.extras h3{ font:600 clamp(24px, 2.4vw, 32px)/1.1 var(--serif); }
+.extras ul{ border-top:var(--hair); }
+.extras li{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s3); padding:14px 0; border-bottom:var(--hair); }
+.extras li span{ color:var(--ink-2); }
+.extras li b{ flex:none; font:600 19px/1.3 var(--serif); white-space:nowrap; font-variant-numeric:lining-nums; }
+.extras__note{ grid-column:2; font-size:15px; color:var(--ink-2); }
+@media (max-width:860px){
+  .price__head, .extras{ grid-template-columns:1fr; }
+  .plans{ grid-template-columns:1fr; }
+  .plan + .plan{ border-left:0; border-top:var(--hair); }
+  .extras__note{ grid-column:auto; }
+}
+@media (max-width:560px){
+  .plan__head, .plan__price{ padding-inline:20px; }
+  .plan__list{ padding-inline:20px; }
+  .plan__year{ margin-inline:20px; }
+  .plan__go{ padding:0 20px 20px; }
+  .plan__head .tag{ position:static; margin-top:12px; }
+  .extras li{ flex-direction:column; gap:2px; }
+}
+
 /* over mij */
 .about{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s5) calc(var(--pad) * 2); align-items:start; }
 .quote{ font:500 clamp(32px, 4.2vw, 58px)/1.12 var(--serif); letter-spacing:-.015em; text-wrap:balance; }
@@ -584,6 +638,7 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
       <nav class="nav__links" aria-label="Hoofdmenu">
         <a class="m-link" href="#krijg"     data-i18n="nav.gets">Wat je krijgt</a>
         <a class="m-link" href="#werkwijze" data-i18n="nav.how">Hoe het werkt</a>
+        <a class="m-link" href="#prijzen"   data-i18n="nav.price">Prijzen</a>
         <a class="m-link" href="#over"      data-i18n="nav.about">Over mij</a>
       </nav>
       <button class="btn btn--secondary btn--sm lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
@@ -638,14 +693,14 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
   <div class="in spec">
     <div class="spec__head">
       <h2 class="h2" data-i18n-html="gets.h2">Alles geregeld. <span class="mk">Ook het saaie.</span></h2>
-      <p data-i18n="gets.p">Bij elke website zit dit erin. Je hoeft niets apart te regelen of bij te kopen.</p>
+      <p data-i18n="gets.p">Bij elk pakket zit dit erin. Je hoeft niets apart te regelen.</p>
     </div>
     <ol class="spec__list">
       <li id="g1"><h3 data-i18n="g1.t">Perfect op gsm</h3><p data-i18n="g1.p">Acht op de tien mensen bekijken je site op hun telefoon. Daar begin ik mee, niet achteraf.</p></li>
       <li id="g2"><h3 data-i18n="g2.t">Vindbaar in Google</h3><p data-i18n="g2.p">Lokale SEO en je Google Bedrijfsprofiel juist ingesteld, zodat je opduikt bij “bakker in de buurt”.</p></li>
       <li id="g3"><h3 data-i18n="g3.t">Snel</h3><p data-i18n="g3.p">Laadt in minder dan twee seconden. Trage sites kosten je klanten nog voor ze je zaak gezien hebben.</p></li>
-      <li id="g4"><h3 data-i18n="g4.t">Teksten en foto's</h3><p data-i18n="g4.p">Heb je nog geen teksten? Ik schrijf ze. Je foto's zet ik professioneel op hun plaats.</p></li>
-      <li id="g5"><h3 data-i18n="g5.t">Contact of reservatie</h3><p data-i18n="g5.p">Een formulier dat rechtstreeks in je mailbox komt. Of online afspraken, als dat bij je zaak past.</p></li>
+      <li id="g4"><h3 data-i18n="g4.t">Teksten en foto's</h3><p data-i18n="g4.p">Je teksten en foto's zet ik helder en verzorgd op hun plaats. Nog geen teksten? Ik schrijf ze ook, als losse extra.</p></li>
+      <li id="g5"><h3 data-i18n="g5.t">Contact of reservatie</h3><p data-i18n="g5.p">Een formulier dat rechtstreeks in je mailbox komt. Online afspraken of offertes zitten in Pro.</p></li>
       <li id="g6"><h3 data-i18n="g6.t">Domein en hosting</h3><p data-i18n="g6.p">Ik regel je .be-naam en de hosting. Jij hoeft nergens in te loggen.</p></li>
       <li id="g7"><h3 data-i18n="g7.t">Ik blijf bereikbaar</h3><p data-i18n="g7.p">Na de oplevering verdwijn ik niet. Een vraag of een kleine aanpassing? Je belt gewoon.</p></li>
     </ol>
@@ -670,6 +725,83 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
   </div>
 </section>
 
+<!-- ══════════ PRIJZEN: DE OFFERTE ══════════ -->
+<section class="sec row" id="prijzen">
+  <div class="in">
+    <div class="price__head">
+      <h2 class="h2" data-i18n-html="pr.h2">Twee pakketten. <span class="mk">Eén vaste prijs.</span></h2>
+      <p data-i18n="pr.p">Je betaalt één keer om je site te laten bouwen, daarna een vast bedrag per jaar om hem online, veilig en up-to-date te houden. Alle prijzen zijn exclusief btw.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan plan--main">
+        <header class="plan__head">
+          <span class="lbl" data-i18n="pr.a.l">Pakket A</span>
+          <h3>Standaard</h3>
+          <p data-i18n="pr.a.for">Voor de meeste lokale zaken: alles om gevonden en gebeld te worden.</p>
+          <span class="tag" data-i18n="pr.a.tag">Voor de meeste zaken</span>
+        </header>
+        <div class="plan__price">
+          <p class="amt"><b>€1.000</b> <span data-i18n="pr.once">eenmalig</span></p>
+          <p class="yr"><span data-i18n="pr.then">daarna</span> <b>€400</b> <span data-i18n="pr.peryear">per jaar</span></p>
+          <small data-i18n="pr.excl">excl. btw</small>
+        </div>
+        <ul class="plan__list">
+          <li data-i18n="pr.a1">Tot 5 pagina's</li>
+          <li data-i18n="pr.a2">Perfect op gsm en snel</li>
+          <li data-i18n="pr.a3">Basis-SEO en je Google Bedrijfsprofiel</li>
+          <li data-i18n="pr.a4">Contactformulier naar je mailbox</li>
+          <li data-i18n="pr.a5">Privacy- en cookiepagina</li>
+          <li data-i18n="pr.a6">Hosting en .be-domein geregeld</li>
+        </ul>
+        <div class="plan__year">
+          <span class="lbl" data-i18n="pr.yearL">In je jaarbedrag</span>
+          <p data-i18n="pr.a.year">Hosting, je .be-domein, beveiligingsupdates en back-ups, en kleine aanpassingen wanneer je erom vraagt.</p>
+        </div>
+        <div class="plan__go"><button class="btn btn--primary" type="button" data-plan="Standaard"><span data-i18n="pr.a.cta">Kies Standaard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </article>
+
+      <article class="plan">
+        <header class="plan__head">
+          <span class="lbl" data-i18n="pr.b.l">Pakket B</span>
+          <h3>Pro</h3>
+          <p data-i18n="pr.b.for">Voor zaken die meer willen tonen, laten boeken of in twee talen werken.</p>
+        </header>
+        <div class="plan__price">
+          <p class="amt"><span data-i18n="pr.from">vanaf</span> <b>€1.800</b> <span data-i18n="pr.once">eenmalig</span></p>
+          <p class="yr"><span data-i18n="pr.then">daarna</span> <b>€700</b> <span data-i18n="pr.peryear">per jaar</span></p>
+          <small data-i18n="pr.b.range">excl. btw · tot €2.500, afhankelijk van wat je nodig hebt</small>
+        </div>
+        <ul class="plan__list">
+          <li class="plus" data-i18n="pr.b0">Alles uit Standaard, plus:</li>
+          <li data-i18n="pr.b1">Tot 10 pagina's of meer</li>
+          <li data-i18n="pr.b2">Blog of nieuwssectie</li>
+          <li data-i18n="pr.b3">Online boeken of offerte aanvragen</li>
+          <li data-i18n="pr.b4">Meertalig (NL/FR)</li>
+          <li data-i18n="pr.b5">Bezoekersstatistieken</li>
+        </ul>
+        <div class="plan__year">
+          <span class="lbl" data-i18n="pr.yearL">In je jaarbedrag</span>
+          <p data-i18n="pr.b.year">Alles uit het Standaard-jaarbedrag, plus elk kwartaal een update van je teksten, foto's of aanbod.</p>
+        </div>
+        <div class="plan__go"><button class="btn btn--ink" type="button" data-plan="Pro"><span data-i18n="pr.b.cta">Kies Pro</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </article>
+    </div>
+
+    <div class="extras">
+      <h3 data-i18n="pr.x.h">Losse extra's</h3>
+      <ul>
+        <li><span data-i18n="pr.x1">Een extra pagina</span><b>€100 – €150</b></li>
+        <li><span data-i18n="pr.x2">Teksten laten schrijven</span><b data-i18n="pr.x2p">€75 per pagina</b></li>
+        <li><span data-i18n="pr.x3">Logo of mini-huisstijl</span><b>€300 – €500</b></li>
+        <li><span data-i18n="pr.x4">Webshop</span><b data-i18n="pr.x4p">vanaf €1.500</b></li>
+        <li><span data-i18n="pr.x5">Onderhoudsabonnement: updates, back-ups en elke maand een uur aanpassingen</span><b data-i18n="pr.x5p">€30 – €50 per maand</b></li>
+      </ul>
+      <p class="extras__note" data-i18n="pr.note">Alle prijzen zijn exclusief 21% btw. Past geen van beide pakketten? Vertel me wat je zoekt en je krijgt een voorstel op maat.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ OVER MIJ ══════════ -->
 <section class="sec row" id="over">
   <div class="in about">
@@ -688,7 +820,7 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
   <div class="in intake__grid">
     <div class="intake__aside">
       <h2 class="h2" data-i18n-html="ct.h2">Vertel me over <span class="mk">je zaak.</span></h2>
-      <p class="lede" data-i18n="ct.lede">Elke zaak is anders, dus ik hang er geen vaste prijslijst aan. Vul dit in en je krijgt binnen één werkdag een voorstel op maat, of gewoon een moment om even te bellen.</p>
+      <p class="lede" data-i18n="ct.lede">Kies een pakket of vertel gewoon wat je zoekt. Je krijgt binnen één werkdag een voorstel met een vaste prijs, of een moment om even te bellen.</p>
     <div class="order">
       <p class="order__q"><span class="ask" data-i18n="hero.ask">Wat mag het zijn?</span><small data-i18n="hero.askNote">Tik aan wat je zoekt, dan staat het al in je aanvraag.</small></p>
       <div class="picks">
@@ -738,6 +870,13 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
           </div>
         </fieldset>
 
+        <div class="field"><label for="f-plan" data-i18n="f.plan">Pakket</label>
+          <select id="f-plan" name="pakket">
+            <option value="Weet ik nog niet" data-i18n="f.p0">Weet ik nog niet</option>
+            <option value="Standaard">Standaard (€1.000 + €400/jaar)</option>
+            <option value="Pro">Pro (vanaf €1.800 + €700/jaar)</option>
+          </select>
+        </div>
         <div class="field"><label for="f-msg" data-i18n="f.msg">Vertel kort over je zaak</label><textarea id="f-msg" name="bericht" data-i18n-ph="f.msgPh" placeholder="Wat doe je, wie zijn je klanten, en wat mis je nu?"></textarea></div>
         <div class="field"><label for="f-when" data-i18n="f.when">Wanneer bel ik je best?</label>
           <select id="f-when" name="wanneer">
@@ -783,7 +922,7 @@ html .slip .field :is(input, select, textarea), html .slip .field :is(input, sel
 <script>
 var EN = {
   "tb.project":"Project","tb.who":"Design and build","hero.dim":"One point of contact","hero.dimH":"From first call to launch",
-  "nav.gets":"What you get","nav.how":"How it works","nav.about":"About me","nav.cta":"Book a call",
+  "nav.gets":"What you get","nav.how":"How it works","nav.about":"About me","nav.price":"Pricing","nav.cta":"Book a call",
   "hero.h1":"Websites that bring <span class=\"uline\">customers in<svg viewBox=\"0 0 300 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M4 13 C 60 6, 120 4, 180 9 S 270 14, 296 6\"/></svg></span>",
   "hero.lede":"I build clear, fast websites for local businesses in Limburg. No jargon, no subscription you can't escape, just a site where customers find you, call you and book you.",
   "hero.cta1":"Book a call","hero.call":"Or call",
@@ -795,13 +934,13 @@ var EN = {
   "hero.eyebrow":"Available for new projects",
   "hero.ask":"What can I get you?","hero.askNote":"Tap what you're after and it's already in your request.",
   "gets.h2":"Everything handled. <span class=\"mk\">Including the boring parts.</span>",
-  "gets.p":"Every website comes with all of this. Nothing to arrange separately or buy on top.",
+  "gets.p":"Every package comes with all of this. Nothing to arrange separately.",
   "gets.map":"What's included",
   "g1.t":"Perfect on mobile","g1.p":"Eight in ten people will see your site on a phone. That's where I start, not where I patch.",
   "g2.t":"Found on Google","g2.p":"Local SEO and your Google Business Profile set up properly, so you show up for “bakery near me”.",
   "g3.t":"Fast","g3.p":"Loads in under two seconds. Slow sites lose customers before they've even seen your business.",
-  "g4.t":"Words and photos","g4.p":"No copy yet? I'll write it. Your photos get placed properly.",
-  "g5.t":"Contact or booking","g5.p":"A form that lands straight in your inbox. Or online appointments, if that suits your business.",
+  "g4.t":"Words and photos","g4.p":"Your words and photos, placed clearly and with care. No copy yet? I can write it too, as an extra.",
+  "g5.t":"Contact or booking","g5.p":"A form that lands straight in your inbox. Online booking or quote requests come with Pro.",
   "g6.t":"Domain and hosting","g6.p":"I arrange your .be name and the hosting. You never have to log in anywhere.",
   "g7.t":"I stay reachable","g7.p":"I don't disappear after launch. A question or a small change? You just call.",
   "how.h2":"Four steps. <span class=\"mk\">No surprises.</span>",
@@ -810,11 +949,30 @@ var EN = {
   "s3.l":"2 feedback rounds","s3.t":"Building","s3.p":"You watch your site take shape and say what you'd like changed. Two rounds of feedback included.",
   "s4.l":"Live","s4.t":"Live","s4.p":"I put it online, connect your domain, and show you how to update things yourself.",
   "how.cta":"Start with step 1","how.note":"The first conversation is free and you're not tied to anything.",
+  "pr.h2":"Two packages. <span class=\"mk\">One fixed price.</span>",
+  "pr.p":"You pay once to have your site built, then a fixed yearly amount to keep it online, secure and up to date. All prices exclude VAT.",
+  "pr.a.l":"Package A","pr.b.l":"Package B","pr.a.tag":"For most businesses",
+  "pr.a.for":"For most local businesses: everything you need to be found and called.",
+  "pr.b.for":"For businesses that want to show more, take bookings or work in two languages.",
+  "pr.once":"one-off","pr.then":"then","pr.peryear":"per year","pr.from":"from","pr.excl":"excl. VAT",
+  "pr.b.range":"excl. VAT · up to €2,500, depending on what you need",
+  "pr.a1":"Up to 5 pages","pr.a2":"Perfect on mobile, and fast","pr.a3":"Basic SEO and your Google Business Profile",
+  "pr.a4":"Contact form to your inbox","pr.a5":"Privacy and cookie page","pr.a6":"Hosting and .be domain arranged",
+  "pr.b0":"Everything in Standaard, plus:","pr.b1":"Up to 10 pages or more","pr.b2":"Blog or news section",
+  "pr.b3":"Online booking or quote requests","pr.b4":"Multilingual (NL/FR)","pr.b5":"Visitor statistics",
+  "pr.yearL":"In your yearly fee",
+  "pr.a.year":"Hosting, your .be domain, security updates and backups, and small changes whenever you ask.",
+  "pr.b.year":"Everything in the Standaard yearly fee, plus a quarterly update of your copy, photos or offer.",
+  "pr.a.cta":"Choose Standaard","pr.b.cta":"Choose Pro",
+  "pr.x.h":"Extras","pr.x1":"An extra page","pr.x2":"Copywriting","pr.x2p":"€75 per page","pr.x3":"Logo or mini brand identity",
+  "pr.x4":"Webshop","pr.x4p":"from €1,500","pr.x5":"Maintenance plan: updates, backups and one hour of changes each month","pr.x5p":"€30 – €50 per month",
+  "pr.note":"All prices exclude 21% VAT. Neither package a fit? Tell me what you need and you'll get a tailored proposal.",
+  "f.plan":"Package","f.p0":"Not sure yet",
   "about.quote":"A good website isn't good because it's pretty. It's good because <em>your customers find what they came for.</em>",
   "about.p1":"I'm Robbe Rooijakkers. I build websites for local businesses in Limburg: bakers, plumbers, physios, restaurants. People who are excellent at their trade and have no patience for agencies that speak in acronyms.",
   "about.p2":"I work alone. That means the person you speak to is the person who actually builds your site, from the first call to long after it's live.",
   "ct.h2":"Tell me about <span class=\"mk\">your business.</span>",
-  "ct.lede":"Every business is different, so I don't hang a fixed price list on it. Fill this in and you'll get a tailored proposal within one working day, or just a moment to talk.",
+  "ct.lede":"Pick a package or just tell me what you're after. Within one working day you'll get a proposal with a fixed price, or a moment to talk.",
   "ct.direct":"Prefer direct?","ct.slip":"Your request","ct.slipNote":"No obligation · reply within 1 working day",
   "f.name":"Your name","f.biz":"Business name","f.opt":"(optional)","f.mail":"Email","f.tel":"Phone",
   "e.name":"Please fill in your name.","e.mail":"Please enter an email address, like name@business.be.","e.tel":"Please enter your phone number so I can call you.",
@@ -868,6 +1026,15 @@ document.querySelectorAll(".pick").forEach(function(b){
     var box = chips.querySelector('input[value="' + b.dataset.need + '"]');
     if(box) box.checked = true;
     chips.classList.remove("flash"); void chips.offsetWidth; chips.classList.add("flash");
+    document.getElementById("slip").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setTimeout(function(){ document.getElementById("f-naam").focus({ preventScroll:true }); }, 600);
+  });
+});
+
+/* ── prijzen: "Kies ..." zet het pakket in de aanvraag ── */
+document.querySelectorAll("[data-plan]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.getElementById("f-plan").value = b.dataset.plan;
     document.getElementById("slip").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     setTimeout(function(){ document.getElementById("f-naam").focus({ preventScroll:true }); }, 600);
   });

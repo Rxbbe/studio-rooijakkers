@@ -43,8 +43,10 @@ Albert Sans) staan zelf gehost in `assets/fonts/`.
 
 ## Bewuste keuzes
 
-- **Geen prijzen.** Het formulier is de conversie: mensen vertellen wat ze willen
-  en jij antwoordt met een voorstel op maat.
+- **Prijzen staan op de site** (sectie `#prijzen`, december 2026): twee pakketten,
+  Standaard (€1.000 + €400/jaar) en Pro (vanaf €1.800, tot €2.500, + €700/jaar),
+  plus losse extra's. Alles excl. btw. "Kies ..." zet het pakket in het
+  formulier (veld `pakket`); het formulier blijft de conversie.
 - **Geen valse klantlogo's of testimonials.** De voorbeelden zijn expliciet
   gelabeld als concept. Zodra je echt werk hebt, vervang je de frames.
 - **Geen stockillustraties of AI-getekende mensen.** Alle beeldplekken zijn
